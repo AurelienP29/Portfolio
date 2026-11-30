@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050D1C"/>
+      <stop offset="50%" stop-color="#0A1F3E"/>
+      <stop offset="100%" stop-color="#050B16"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <rect width="800" height="450" fill="url(#glow3)"/>
+  <!-- Radar / Carte océanographique -->
+  <circle cx="290" cy="225" r="145" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="290" cy="225" r="98" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="290" cy="225" r="50" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <line x1="130" y1="225" x2="450" y2="225" stroke="#38BDF8" stroke-opacity="0.2"/>
+  <line x1="290" y1="65" x2="290" y2="385" stroke="#38BDF8" stroke-opacity="0.2"/>
+  <!-- Balises capteurs -->
+  <circle cx="240" cy="180" r="6" fill="#38BDF8"/>
+  <circle cx="352" cy="196" r="7" fill="#34D399"/>
+  <circle cx="315" cy="288" r="6" fill="#38BDF8"/>
+  <circle cx="215" cy="264" r="5" fill="#F1F5F9"/>
+  <!-- Panneau télémétrie API -->
+  <rect x="470" y="72" width="266" height="306" rx="14" fill="#0B1931" fill-opacity="0.9" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="494" y="98" width="120" height="12" rx="6" fill="#38BDF8" fill-opacity="0.75"/>
+  <rect x="494" y="130" width="218" height="48" rx="8" fill="#071226" stroke="#38BDF8" stroke-opacity="0.22"/>
+  <rect x="510" y="146" width="130" height="10" rx="5" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="656" y="144" width="40" height="14" rx="5" fill="#34D399" fill-opacity="0.8"/>
+
+  <rect x="494" y="192" width="218" height="48" rx="8" fill="#071226" stroke="#38BDF8" stroke-opacity="0.22"/>
+  <rect x="510" y="208" width="110" height="10" rx="5" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="646" y="206" width="50" height="14" rx="5" fill="#38BDF8" fill-opacity="0.8"/>
+
+  <rect x="494" y="254" width="218" height="98" rx="8" fill="#071226" stroke="#38BDF8" stroke-opacity="0.22"/>
+  <path d="M512 326 Q550 280 588 304 T664 286 T694 274" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

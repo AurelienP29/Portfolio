@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Projets d'Alex Moreau — Alternance chez Sogeti, SAE de BUT Informatique et réalisations personnelles, présentés dans l'univers Ocearion."
+  />
+  <meta name="theme-color" content="#0B132B" />
+  <title>Ocearion · Projets — Alex Moreau, Développeur Informatique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/ocearion.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu-principal">Aller aux projets</a>
+
+  <!-- Arrière-plan atmosphérique bleu/violet étoilé fixe + particules -->
+  <div class="ocearion-stage" aria-hidden="true">
+    <div class="abyss-current abyss-current--one"></div>
+    <div class="abyss-current abyss-current--two"></div>
+    <canvas id="ocearion-canvas" class="ocearion-canvas"></canvas>
+  </div>
+
+  <!-- Barre de navigation flottante -->
+  <header class="hud-header">
+    <div class="hud-bar">
+      <a class="hud-brand" href="index.html" aria-label="Ocearion — Retour à l'accueil">
+        <span class="hud-brand__emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </span>
+        <span>
+          Alex Moreau
+          <span class="hud-brand__sub">Ocearion · Projets</span>
+        </span>
+      </a>
+
+      <button
+        id="hud-toggle"
+        class="hud-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hud-nav"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav id="hud-nav" class="hud-nav" aria-label="Navigation principale">
+        <ul class="hud-list">
+          <li><a class="hud-link" href="index.html">Accueil</a></li>
+          <li><a class="hud-link" href="a-propos.html">À propos</a></li>
+          <li><a class="hud-link is-active" href="projets.html" aria-current="page">Projets</a></li>
+          <li><a class="hud-link" href="competences.html">Compétences</a></li>
+          <li><a class="hud-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <a
+          class="btn btn--gold btn--hud-cv"
+          href="#cv-placeholder"
+          download="CV-Alex-Moreau-BUT-Informatique.pdf"
+          data-cv-trigger
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Télécharger CV (PDF)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Contenu Principal — Projets (Rubrique phare)
+       ==================================================================== -->
+  <main id="contenu-principal">
+    <section class="page-hero" aria-labelledby="projects-page-title">
+      <div class="container page-hero__inner">
+        <span class="eyebrow">
+          <span class="eyebrow__pulse" aria-hidden="true"></span>
+          01 · Mes Projets &amp; Alternance
+        </span>
+        <h1 id="projects-page-title" class="page-hero__title">
+          Des réalisations concrètes, <span class="text-gradient-ocearion">éprouvées sur le terrain</span>.
+        </h1>
+        <p class="page-hero__lead">
+          Une sélection de 4 projets majeurs menés en entreprise, à l’IUT et en autonomie. Cliquez
+          sur <strong>Détails du projet</strong> pour consulter les fonctionnalités, les défis
+          techniques, les solutions apportées et mon rôle exact.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-label="Liste des projets majeurs">
+      <div class="container">
+        <div class="relic-filters" role="group" aria-label="Filtrer les projets">
+          <button class="relic-filter-btn" type="button" data-filter="all" aria-pressed="true">
+            Tous les projets (4)
+          </button>
+          <button class="relic-filter-btn" type="button" data-filter="alternance" aria-pressed="false">
+            Alternance
+          </button>
+          <button class="relic-filter-btn" type="button" data-filter="iut" aria-pressed="false">
+            IUT / SAE
+          </button>
+          <button class="relic-filter-btn" type="button" data-filter="perso" aria-pressed="false">
+            Projet Personnel
+          </button>
+        </div>
+
+        <p id="relics-status" class="sr-only" aria-live="polite"></p>
+
+        <div class="relics-grid">
+          <!-- PROJET 1 : Expérience Professionnelle — Alternance (Lueur dorée) -->
+          <article class="relic-card relic-card--featured" data-category="alternance">
+            <div class="relic-card__media">
+              <span class="relic-badge-pro">
+                <span class="relic-badge-pro__star" aria-hidden="true"></span>
+                Expérience Professionnelle — Alternance
+              </span>
+              <img
+                class="relic-card__img"
+                src="assets/projects/pelagos-preview.svg"
+                alt="Aperçu du portail logistique Pelagos développé en alternance"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="relic-card__body">
+              <span class="relic-card__meta">2025–2026 · Alternance (Sogeti) · Équipe de 5</span>
+              <h2 class="relic-card__title">Pelagos — Portail de suivi logistique</h2>
+              <p class="relic-card__desc">
+                Outil web utilisé au quotidien par 120 opérateurs pour suivre l’avancement des
+                livraisons en direct, signaler un incident en quelques secondes et éditer des bilans
+                d’activité clairs pour les responsables de site.
+              </p>
+
+              <div class="relic-card__actions">
+                <button
+                  class="btn btn--gold"
+                  type="button"
+                  data-inspect-project="pelagos"
+                  aria-haspopup="dialog"
+                >
+                  <span>Détails du projet</span>
+                </button>
+                <a
+                  class="btn btn--glass"
+                  href="https://github.com/alex-moreau-dev/pelagos-showcase"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>Code GitHub</span>
+                </a>
+              </div>
+
+              <ul class="relic-card__tags" aria-label="Technologies utilisées">
+                <li class="tag">React</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">Docker</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PROJET 2 : IUT (SAE) — Équipe -->
+          <article class="relic-card" data-category="iut">
+            <div class="relic-card__media">
+              <img
+                class="relic-card__img"
+                src="assets/projects/aetherplan-preview.svg"
+                alt="Aperçu de l'outil de planification de soutenances AetherPlan"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="relic-card__body">
+              <span class="relic-card__meta">2026 · IUT (SAE BUT3) · Équipe de 4</span>
+              <h2 class="relic-card__title">AetherPlan — Planificateur de soutenances</h2>
+              <p class="relic-card__desc">
+                Application conçue pour aider la scolarité d’un IUT à organiser automatiquement les
+                salles et jurys de soutenances sans double réservation, puis à partager les emplois
+                du temps avec les enseignants et étudiants.
+              </p>
+
+              <div class="relic-card__actions">
+                <button
+                  class="btn btn--cyan"
+                  type="button"
+                  data-inspect-project="aetherplan"
+                  aria-haspopup="dialog"
+                >
+                  <span>Détails du projet</span>
+                </button>
+                <a
+                  class="btn btn--glass"
+                  href="https://github.com/alex-moreau-dev/aetherplan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>Code GitHub</span>
+                </a>
+              </div>
+
+              <ul class="relic-card__tags" aria-label="Technologies utilisées">
+                <li class="tag">Java 21</li>
+                <li class="tag">Spring Boot</li>
+                <li class="tag">Angular</li>
+                <li class="tag">PostgreSQL</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PROJET 3 : Projet Personnel — Solo -->
+          <article class="relic-card" data-category="perso">
+            <div class="relic-card__media">
+              <img
+                class="relic-card__img"
+                src="assets/projects/abysswatch-preview.svg"
+                alt="Aperçu de la plateforme de suivi marin AbyssWatch"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="relic-card__body">
+              <span class="relic-card__meta">2025 · Projet Personnel · Solo</span>
+              <h2 class="relic-card__title">AbyssWatch — Observatoire des données marines</h2>
+              <p class="relic-card__desc">
+                Plateforme qui rassemble des relevés publics de bouées maritimes (température de
+                l’eau, courants, météo côtière) dans un tableau de bord lisible pour suivre
+                l’évolution du littoral et repérer rapidement les anomalies.
+              </p>
+
+              <div class="relic-card__actions">
+                <button
+                  class="btn btn--cyan"
+                  type="button"
+                  data-inspect-project="abysswatch"
+                  aria-haspopup="dialog"
+                >
+                  <span>Détails du projet</span>
+                </button>
+                <a
+                  class="btn btn--glass"
+                  href="https://github.com/alex-moreau-dev/abysswatch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>Code GitHub</span>
+                </a>
+              </div>
+
+              <ul class="relic-card__tags" aria-label="Technologies utilisées">
+                <li class="tag">Python</li>
+                <li class="tag">FastAPI</li>
+                <li class="tag">Redis</li>
+                <li class="tag">TimescaleDB</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PROJET 4 : IUT (SAE) — Binôme -->
+          <article class="relic-card" data-category="iut">
+            <div class="relic-card__media">
+              <img
+                class="relic-card__img"
+                src="assets/projects/kronolab-preview.svg"
+                alt="Aperçu de l'application de révision collaborative KronoLab"
+                width="800"
+                height="450"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="relic-card__body">
+              <span class="relic-card__meta">2025 · IUT (SAE BUT2) · Binôme</span>
+              <h2 class="relic-card__title">KronoLab — Révision collaborative hors ligne</h2>
+              <p class="relic-card__desc">
+                Application web et mobile permettant aux étudiants de créer des fiches de cours,
+                de s’entraîner avec des quiz chronométrés et de continuer à réviser dans les
+                transports même sans connexion internet.
+              </p>
+
+              <div class="relic-card__actions">
+                <button
+                  class="btn btn--cyan"
+                  type="button"
+                  data-inspect-project="kronolab"
+                  aria-haspopup="dialog"
+                >
+                  <span>Détails du projet</span>
+                </button>
+                <a
+                  class="btn btn--glass"
+                  href="https://github.com/alex-moreau-dev/kronolab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>Code GitHub</span>
+                </a>
+              </div>
+
+              <ul class="relic-card__tags" aria-label="Technologies utilisées">
+                <li class="tag">Kotlin</li>
+                <li class="tag">Vue 3</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">MySQL</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale complète de détails du projet -->
+  <div
+    id="holo-modal"
+    class="holo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="holo-title"
+    hidden
+  >
+    <div class="holo-modal__backdrop" data-modal-close></div>
+
+    <div class="holo-modal__dialog" tabindex="-1">
+      <div class="holo-modal__topbar">
+        <span id="holo-context" class="relic-card__meta"></span>
+        <button
+          id="holo-close-btn"
+          class="holo-modal__close"
+          type="button"
+          data-modal-close
+          aria-label="Fermer la fenêtre de détails du projet"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Fermer</span>
+        </button>
+      </div>
+
+      <div class="holo-modal__content">
+        <div class="holo-modal__hero">
+          <div class="holo-modal__preview">
+            <img id="holo-img" src="" alt="" width="800" height="450" />
+          </div>
+          <div class="holo-modal__summary">
+            <h2 id="holo-title" class="holo-modal__title"></h2>
+            <p id="holo-lead" class="holo-modal__lead"></p>
+            <div class="holo-modal__cta">
+              <a id="holo-demo" class="btn btn--gold" href="#">
+                <span>Voir la démo</span>
+              </a>
+              <a id="holo-github" class="btn btn--glass" href="#" target="_blank" rel="noopener noreferrer">
+                <span>Code GitHub</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="holo-modal__grid">
+          <section class="holo-block" aria-labelledby="holo-features-h">
+            <h3 id="holo-features-h" class="holo-block__title">Fonctionnalités principales</h3>
+            <ul id="holo-features" class="holo-list"></ul>
+          </section>
+
+          <section class="holo-block" aria-labelledby="holo-role-h">
+            <h3 id="holo-role-h" class="holo-block__title">Mon rôle exact</h3>
+            <p id="holo-role" class="holo-role"></p>
+          </section>
+
+          <section class="holo-block holo-block--full" aria-labelledby="holo-challenges-h">
+            <h3 id="holo-challenges-h" class="holo-block__title">Défis techniques &amp; Solutions apportées</h3>
+            <ul id="holo-challenges" class="holo-list"></ul>
+          </section>
+
+          <section class="holo-block" aria-labelledby="holo-evolutions-h">
+            <h3 id="holo-evolutions-h" class="holo-block__title">Évolutions possibles</h3>
+            <ul id="holo-evolutions" class="holo-list"></ul>
+          </section>
+
+          <section class="holo-block" aria-labelledby="holo-stack-h">
+            <h3 id="holo-stack-h" class="holo-block__title">Technologies utilisées</h3>
+            <ul id="holo-stack" class="holo-stack"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Alex Moreau · Univers <strong>Ocearion</strong></p>
+      <div class="footer-links">
+        <a class="link-inline" href="index.html">Accueil</a>
+        <a class="link-inline" href="a-propos.html">À propos</a>
+        <a class="link-inline" href="competences.html">Compétences</a>
+        <a class="link-inline" href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ocearion-core.js" defer></script>
+  <script src="js/projets.js" defer></script>
+</body>
+</html>

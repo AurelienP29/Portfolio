@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Ocearion — Diorama interactif 2.5D d'Alex Moreau, Développeur Informatique en alternance (BUT Informatique). Explorez mes projets, mon parcours, mes compétences et contactez-moi."
+  />
+  <meta name="theme-color" content="#0B132B" />
+  <title>Ocearion · Accueil — Alex Moreau, Développeur Informatique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/ocearion.css" />
+  <link rel="stylesheet" href="css/diorama.css" />
+</head>
+<body class="page-diorama">
+  <a class="skip-link" href="#contenu-principal">Aller aux portails d’exploration</a>
+
+  <!-- ====================================================================
+       HUD Flottant de Navigation (Conservé clair et lisible en haut)
+       ==================================================================== -->
+  <header class="hud-header">
+    <div class="hud-bar">
+      <a class="hud-brand" href="index.html" aria-label="Ocearion — Accueil">
+        <span class="hud-brand__emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </span>
+        <span>
+          Alex Moreau
+          <span class="hud-brand__sub">Ocearion · Sanctuaire</span>
+        </span>
+      </a>
+
+      <button
+        id="hud-toggle"
+        class="hud-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hud-nav"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav id="hud-nav" class="hud-nav" aria-label="Navigation principale">
+        <ul class="hud-list">
+          <li><a class="hud-link is-active" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="hud-link" href="a-propos.html">À propos</a></li>
+          <li><a class="hud-link" href="projets.html">Projets</a></li>
+          <li><a class="hud-link" href="competences.html">Compétences</a></li>
+          <li><a class="hud-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <a
+          class="btn btn--gold btn--hud-cv"
+          href="#cv-placeholder"
+          download="CV-Alex-Moreau-BUT-Informatique.pdf"
+          data-cv-trigger
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Télécharger CV (PDF)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       1. DÉCOR DIORAMA 2.5D MULTICOUCHE (Atmosphère + Parallaxe SVG)
+       ==================================================================== -->
+  <div class="diorama-viewport" aria-hidden="true">
+    <!-- Nébuleuses douces -->
+    <div class="diorama-nebula diorama-nebula--violet"></div>
+    <div class="diorama-nebula diorama-nebula--aqua"></div>
+
+    <!-- COUCHE 0 : Voûte cosmique, anneaux planétaires visibles à travers l'eau & constellations -->
+    <div class="parallax-layer layer-cosmos" data-parallax="0.16">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice" fill="none">
+        <defs>
+          <!-- Dégradé 3D sphère planète droite (cœur opaque pour masquer l'arc arrière sans artefact) -->
+          <radialGradient id="planetRightGrad" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#5CE1E6" />
+            <stop offset="28%" stop-color="#28649C" />
+            <stop offset="68%" stop-color="#1A264E" />
+            <stop offset="100%" stop-color="#0D1733" />
+          </radialGradient>
+          <radialGradient id="planetRightRim" cx="30%" cy="24%" r="70%">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.28" />
+            <stop offset="70%" stop-color="#9B5DE5" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#00F5D4" stop-opacity="0.32" />
+          </radialGradient>
+          <!-- Dégradé 3D lune gauche -->
+          <radialGradient id="planetLeftGrad" cx="62%" cy="30%" r="72%">
+            <stop offset="0%" stop-color="#B983FF" />
+            <stop offset="40%" stop-color="#4A3F7A" />
+            <stop offset="82%" stop-color="#172347" />
+            <stop offset="100%" stop-color="#0D1631" />
+          </radialGradient>
+          <!-- Dégradés d'anneaux doux et réalistes -->
+          <linearGradient id="ringFrontGrad" x1="-240" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.04" />
+            <stop offset="20%" stop-color="#00F5D4" stop-opacity="0.52" />
+            <stop offset="50%" stop-color="#FEE440" stop-opacity="0.62" />
+            <stop offset="80%" stop-color="#9B5DE5" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="#9B5DE5" stop-opacity="0.04" />
+          </linearGradient>
+          <linearGradient id="ringBackGrad" x1="-240" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.02" />
+            <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.28" />
+            <stop offset="50%" stop-color="#9B5DE5" stop-opacity="0.24" />
+            <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.26" />
+            <stop offset="100%" stop-color="#9B5DE5" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="leftRingFront" x1="-96" y1="0" x2="96" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9B5DE5" stop-opacity="0.05" />
+            <stop offset="30%" stop-color="#9B5DE5" stop-opacity="0.55" />
+            <stop offset="58%" stop-color="#72EFDD" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#00BBF9" stop-opacity="0.05" />
+          </linearGradient>
+          <linearGradient id="leftRingBack" x1="-96" y1="0" x2="96" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9B5DE5" stop-opacity="0.03" />
+            <stop offset="50%" stop-color="#72EFDD" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#00BBF9" stop-opacity="0.03" />
+          </linearGradient>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.24" />
+            <stop offset="55%" stop-color="#9B5DE5" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0B132B" stop-opacity="0" />
+          </radialGradient>
+          <clipPath id="clipPlanetRight">
+            <circle cx="0" cy="0" r="112" />
+          </clipPath>
+          <clipPath id="clipPlanetLeft">
+            <circle cx="0" cy="0" r="46" />
+          </clipPath>
+        </defs>
+
+        <!-- PLANÈTE GÉANTE À DROITE (Arc arrière -> Sphère -> Ombre -> Arc avant) -->
+        <g transform="translate(1225, 198) rotate(-16)" opacity="0.86">
+          <circle cx="0" cy="0" r="230" fill="url(#moonGlow)" />
+
+          <!-- 1. Arc arrière (passe derrière la sphère) -->
+          <path d="M -234 0 A 234 44 0 0 1 234 0" stroke="url(#ringBackGrad)" stroke-width="14" stroke-linecap="round" />
+          <path d="M -194 0 A 194 34 0 0 1 194 0" stroke="url(#ringBackGrad)" stroke-width="5" stroke-linecap="round" />
+          <path d="M -166 0 A 166 28 0 0 1 166 0" stroke="#72EFDD" stroke-opacity="0.18" stroke-width="1.5" />
+
+          <!-- 2. Sphère opaque atmosphérique de la planète -->
+          <circle cx="0" cy="0" r="112" fill="url(#planetRightGrad)" />
+          <!-- Légères bandes atmosphériques et ombre douce de l'anneau -->
+          <g clip-path="url(#clipPlanetRight)">
+            <ellipse cx="-14" cy="-28" rx="130" ry="22" fill="#72EFDD" fill-opacity="0.09" />
+            <ellipse cx="10" cy="18" rx="130" ry="18" fill="#9B5DE5" fill-opacity="0.12" />
+            <path d="M -128 8 Q 0 38 128 8" stroke="#060D21" stroke-opacity="0.45" stroke-width="10" />
+          </g>
+          <circle cx="0" cy="0" r="112" fill="url(#planetRightRim)" />
+
+          <!-- 3. Arc avant (passe proprement devant la sphère) -->
+          <path d="M 234 0 A 234 44 0 0 1 -234 0" stroke="url(#ringFrontGrad)" stroke-width="15" stroke-linecap="round" />
+          <path d="M 194 0 A 194 34 0 0 1 -194 0" stroke="url(#ringFrontGrad)" stroke-width="5.5" stroke-linecap="round" opacity="0.85" />
+          <path d="M 214 0 A 214 39 0 0 1 -214 0" stroke="#0B132B" stroke-opacity="0.48" stroke-width="2" />
+        </g>
+
+        <!-- LUNE SECONDAIRE À GAUCHE (Arc arrière -> Sphère -> Arc avant) -->
+        <g transform="translate(288, 174) rotate(14)" opacity="0.82">
+          <!-- 1. Arc arrière -->
+          <path d="M -94 0 A 94 19 0 0 1 94 0" stroke="url(#leftRingBack)" stroke-width="6" stroke-linecap="round" />
+          <path d="M -76 0 A 76 14 0 0 1 76 0" stroke="#9B5DE5" stroke-opacity="0.2" stroke-width="1.5" />
+
+          <!-- 2. Sphère opaque de la lune -->
+          <circle cx="0" cy="0" r="46" fill="url(#planetLeftGrad)" />
+          <g clip-path="url(#clipPlanetLeft)">
+            <path d="M -54 4 Q 0 16 54 4" stroke="#070E24" stroke-opacity="0.42" stroke-width="4.5" />
+          </g>
+
+          <!-- 3. Arc avant -->
+          <path d="M 94 0 A 94 19 0 0 1 -94 0" stroke="url(#leftRingFront)" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M 76 0 A 76 14 0 0 1 -76 0" stroke="#F8FAFC" stroke-opacity="0.28" stroke-width="1.4" />
+        </g>
+
+        <!-- Constellations lointaines -->
+        <g stroke="#72EFDD" stroke-opacity="0.24" stroke-width="1">
+          <polyline points="150,108 205,146 258,122" />
+          <polyline points="560,92 615,74 662,102 715,82" />
+          <polyline points="920,88 972,118 1030,96 1084,122" />
+        </g>
+        <g fill="#F8FAFC" fill-opacity="0.75">
+          <circle cx="150" cy="108" r="2.2" />
+          <circle cx="205" cy="146" r="2.6" fill="#FEE440" />
+          <circle cx="258" cy="122" r="1.8" />
+          <circle cx="615" cy="74" r="2.4" fill="#00F5D4" />
+          <circle cx="662" cy="102" r="1.8" />
+          <circle cx="972" cy="118" r="2.5" fill="#FEE440" />
+          <circle cx="1030" cy="96" r="2" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- COUCHE 1 : Arrière-plan sous-marin lointain (arches naturelles & reliefs brumeux) -->
+    <div class="parallax-layer layer-far-reefs" data-parallax="0.32">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="none">
+        <defs>
+          <linearGradient id="farMountain" x1="0" y1="300" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#193A63" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#0E3457" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#0A2B49" />
+          </linearGradient>
+          <radialGradient id="abyssValleyGlow" cx="50%" cy="62%" r="36%">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.35" />
+            <stop offset="55%" stop-color="#00BBF9" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#0A3656" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Lueur de fosse centrale attirant le regard -->
+        <ellipse cx="800" cy="610" rx="520" ry="260" fill="url(#abyssValleyGlow)" />
+
+        <!-- Crêtes sous-marines lointaines -->
+        <path
+          d="M0 900 L0 490 Q120 420 250 455 Q370 488 480 410 Q590 340 695 465 Q765 545 840 535 Q925 520 1010 420 Q1130 330 1260 415 Q1410 490 1600 410 L1600 900 Z"
+          fill="url(#farMountain)"
+        />
+
+        <!-- Grande arche naturelle gauche (silhouette atmosphérique) -->
+        <path
+          d="M40 760 C65 560, 175 430, 345 435 C475 440, 560 545, 590 760 L488 760 C465 605, 415 525, 330 520 C228 515, 165 600, 145 760 Z"
+          fill="#0F3559"
+          fill-opacity="0.76"
+          stroke="#38BDF8"
+          stroke-opacity="0.2"
+          stroke-width="1.5"
+        />
+
+        <!-- Grande arche naturelle droite -->
+        <path
+          d="M1030 780 C1065 555, 1175 430, 1340 425 C1485 420, 1560 525, 1595 780 L1492 780 C1465 615, 1410 525, 1320 525 C1218 525, 1155 608, 1130 780 Z"
+          fill="#0F3559"
+          fill-opacity="0.72"
+          stroke="#00F5D4"
+          stroke-opacity="0.18"
+          stroke-width="1.5"
+        />
+      </svg>
+    </div>
+
+    <!-- Rayons divins / Faisceaux de lumière volumétrique & Caustiques aquatiques -->
+    <div class="water-caustics"></div>
+    <div class="god-rays" data-parallax="0.22">
+      <div class="god-ray god-ray--1"></div>
+      <div class="god-ray god-ray--2"></div>
+      <div class="god-ray god-ray--3"></div>
+      <div class="god-ray god-ray--4"></div>
+    </div>
+
+    <!-- COUCHE 2 : Plan intermédiaire (récifs organiques, algues géantes ondulantes, cristaux) -->
+    <div class="parallax-layer layer-mid-reefs" data-parallax="0.54">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="none">
+        <defs>
+          <linearGradient id="midRock" x1="0" y1="450" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0B2E4E" />
+            <stop offset="55%" stop-color="#082440" />
+            <stop offset="100%" stop-color="#051930" />
+          </linearGradient>
+          <linearGradient id="kelpGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.65" />
+            <stop offset="55%" stop-color="#0D7377" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#07223B" />
+          </linearGradient>
+        </defs>
+
+        <!-- Algues géantes ondulant doucement en arrière des terrasses -->
+        <g class="kelp-sway" opacity="0.78">
+          <path d="M410 820 C390 730, 435 660, 405 560 C385 495, 420 445, 408 395" stroke="url(#kelpGrad)" stroke-width="10" stroke-linecap="round" />
+          <path d="M405 640 C370 618, 362 592, 385 578" stroke="#00F5D4" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+          <path d="M412 530 C445 508, 452 480, 426 465" stroke="#00F5D4" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <g class="kelp-sway kelp-sway--slow" opacity="0.72">
+          <path d="M1195 830 C1220 735, 1175 655, 1205 555 C1225 490, 1190 430, 1208 380" stroke="url(#kelpGrad)" stroke-width="11" stroke-linecap="round" />
+          <path d="M1200 620 C1238 598, 1245 572, 1222 558" stroke="#00BBF9" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+          <path d="M1198 510 C1162 490, 1158 462, 1184 448" stroke="#00F5D4" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <g class="kelp-sway kelp-sway--fast" opacity="0.62">
+          <path d="M680 860 C665 785, 698 730, 678 665" stroke="url(#kelpGrad)" stroke-width="7" stroke-linecap="round" />
+          <path d="M925 860 C942 780, 912 725, 932 655" stroke="url(#kelpGrad)" stroke-width="7" stroke-linecap="round" />
+        </g>
+
+        <!-- Terrasses rocheuses intermédiaires gauche et droite (ancrage des portails) -->
+        <path
+          d="M0 900 L0 535 C95 510, 185 525, 290 568 C375 602, 430 675, 545 718 C655 758, 725 795, 800 795 C875 795, 945 755, 1055 712 C1170 668, 1228 595, 1320 560 C1420 520, 1510 508, 1600 532 L1600 900 Z"
+          fill="url(#midRock)"
+          stroke="#00BBF9"
+          stroke-opacity="0.28"
+          stroke-width="1.8"
+        />
+
+        <!-- Petits récifs coralliens organiques secondaires -->
+        <g opacity="0.82">
+          <!-- Coraux organiques centre-droit -->
+          <path d="M1070 715 C1065 685, 1048 670, 1052 648" stroke="#FF6B8B" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round" />
+          <path d="M1070 715 C1078 688, 1094 676, 1090 656" stroke="#9B5DE5" stroke-opacity="0.68" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Lueur centrale douce -->
+          <ellipse cx="800" cy="805" rx="95" ry="16" fill="#00F5D4" fill-opacity="0.16" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Canvas Particules : Étoiles cosmiques + Bancs de plancton doré/cyan + Particules de portails -->
+    <canvas id="diorama-particles" class="diorama-particles"></canvas>
+
+    <!-- COUCHE 4 : Premier plan (Silhouettes organiques de récifs en courbes douces avec fin liseré supérieur) -->
+    <div class="parallax-layer layer-foreground" data-parallax="1.05">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" fill="none">
+        <defs>
+          <linearGradient id="fgAbyssRock" x1="0" y1="600" x2="0" y2="920" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#06162B" />
+            <stop offset="45%" stop-color="#040D1A" />
+            <stop offset="100%" stop-color="#020710" />
+          </linearGradient>
+          <linearGradient id="fgCrystalDarkL" x1="40" y1="650" x2="120" y2="860" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0A2742" />
+            <stop offset="45%" stop-color="#051324" />
+            <stop offset="100%" stop-color="#030A15" />
+          </linearGradient>
+          <linearGradient id="fgCrystalDarkR" x1="1540" y1="650" x2="1460" y2="860" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#131D42" />
+            <stop offset="48%" stop-color="#061224" />
+            <stop offset="100%" stop-color="#030914" />
+          </linearGradient>
+          <linearGradient id="rimLightLeft" x1="0" y1="610" x2="430" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.72" />
+            <stop offset="48%" stop-color="#00BBF9" stop-opacity="0.48" />
+            <stop offset="85%" stop-color="#9B5DE5" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#9B5DE5" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="rimLightRight" x1="1600" y1="610" x2="1160" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9B5DE5" stop-opacity="0.68" />
+            <stop offset="48%" stop-color="#00F5D4" stop-opacity="0.52" />
+            <stop offset="88%" stop-color="#00BBF9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#00BBF9" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <path d="M22 770 L58 648 L92 678 L108 815 Z" fill="url(#fgCrystalDarkL)" />
+        <path d="M58 648 L74 686 L72 795 L22 770 Z" fill="#040D1A" fill-opacity="0.7" />
+        <path d="M58 648 L92 678" stroke="#00F5D4" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M92 818 L124 724 L152 748 L156 855 Z" fill="url(#fgCrystalDarkL)" />
+        <path d="M124 724 L152 748" stroke="#00BBF9" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- Silhouette organique du récif rocheux inférieur gauche -->
+        <path
+          d="M-30 920 L-30 632 C18 646, 52 686, 86 728 C128 776, 186 782, 246 808 C312 836, 368 872, 435 920 Z"
+          fill="url(#fgAbyssRock)"
+        />
+        <!-- Fin liseré bioluminescent UNIQUEMENT sur l'arête supérieure éclairée -->
+        <path
+          d="M-10 638 C32 656, 62 696, 94 734 C134 780, 190 784, 248 810 C306 836, 358 868, 412 904"
+          stroke="url(#rimLightLeft)"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+
+        <path d="M1576 772 L1538 646 L1504 680 L1490 818 Z" fill="url(#fgCrystalDarkR)" />
+        <path d="M1538 646 L1522 688 L1526 798 L1576 772 Z" fill="#040D1A" fill-opacity="0.72" />
+        <path d="M1538 646 L1504 680" stroke="#9B5DE5" stroke-opacity="0.78" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M1506 822 L1472 728 L1444 754 L1442 858 Z" fill="url(#fgCrystalDarkR)" />
+        <path d="M1472 728 L1444 754" stroke="#00F5D4" stroke-opacity="0.68" stroke-width="1.6" stroke-linecap="round" />
+
+        <!-- Silhouette organique du récif rocheux inférieur droit -->
+        <path
+          d="M1630 920 L1630 626 C1582 642, 1546 686, 1510 730 C1468 780, 1408 786, 1348 812 C1282 840, 1226 876, 1158 920 Z"
+          fill="url(#fgAbyssRock)"
+        />
+        <!-- Fin liseré bioluminescent UNIQUEMENT sur l'arête supérieure éclairée -->
+        <path
+          d="M1610 634 C1568 654, 1536 696, 1502 736 C1462 782, 1404 788, 1346 814 C1288 840, 1236 872, 1182 904"
+          stroke="url(#rimLightRight)"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+
+        <!-- Parois organiques latérales douces (effet fenêtre de grotte sous-marine) -->
+        <path
+          d="M-24 110 C18 148, 36 196, 22 252 C12 292, -4 322, -24 352 Z"
+          fill="#040D1A"
+          fill-opacity="0.78"
+        />
+        <path
+          d="M-6 128 C20 162, 32 204, 20 250"
+          stroke="#00BBF9"
+          stroke-opacity="0.32"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+
+        <path
+          d="M1624 118 C1580 156, 1562 204, 1576 260 C1586 298, 1604 326, 1624 356 Z"
+          fill="#040D1A"
+          fill-opacity="0.78"
+        />
+        <path
+          d="M1606 136 C1580 170, 1568 212, 1578 258"
+          stroke="#00F5D4"
+          stroke-opacity="0.3"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       2. SCÈNE INTERACTIVE PRINCIPALE (Titre Majestueux + 4 Portails Ancrés)
+       ==================================================================== -->
+  <main id="contenu-principal" class="diorama-main">
+    <section class="diorama-scene" aria-labelledby="hero-name">
+
+      <!-- Titre central baigné par les rayons lumineux (sans cercle rigide) -->
+      <header class="diorama-hero">
+        <span class="diorama-kicker">
+          <span class="eyebrow__pulse" aria-hidden="true"></span>
+          Ocearion · Monde Interactif
+        </span>
+        <h1 id="hero-name" class="diorama-title">Alex Moreau</h1>
+        <p class="diorama-role">Développeur Informatique — Alternant</p>
+        <p class="diorama-tagline">
+          Là où la rigueur de l’ingénierie logicielle rencontre la profondeur d’interfaces vivantes et rapides.
+        </p>
+      </header>
+
+      <!-- COUCHE 3 : Les 4 Portails intégrés dans le paysage -->
+      <nav
+        class="landmarks-world"
+        data-parallax="0.68"
+        aria-label="Portails d'exploration du portfolio"
+      >
+
+        <!-- ==============================================================
+             LES 4 ORBES ASTROLABES HARMONISÉS (01, 02, 03, 04)
+             ============================================================== -->
+
+        <!-- ORBE 01 (HAUT GAUCHE) : Cyan / Or -> projets.html -->
+        <a
+          class="landmark landmark--crystal landmark--orb"
+          href="projets.html"
+          data-burst-color="0, 245, 212"
+          data-burst-secondary="254, 228, 64"
+        >
+          <span class="landmark__aura" aria-hidden="true"></span>
+
+          <div class="orb-lens">
+            <span class="orb-nebula" aria-hidden="true"></span>
+
+            <svg class="orb-svg landmark__artwork" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbCyanGrad" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00F5D4" />
+                  <stop offset="55%" stop-color="#00BBF9" />
+                  <stop offset="100%" stop-color="#FEE440" />
+                </linearGradient>
+              </defs>
+
+              <g class="orb-spin-outer">
+                <circle cx="120" cy="120" r="108" stroke="url(#orbCyanGrad)" stroke-opacity="0.58" stroke-width="1.15" stroke-dasharray="36 12 6 12" />
+                <circle cx="120" cy="12" r="3.2" fill="#00F5D4" />
+                <circle cx="228" cy="120" r="2.5" fill="#FEE440" />
+                <circle cx="120" cy="228" r="2.2" fill="#00BBF9" />
+              </g>
+
+              <g class="orb-align-a">
+                <g class="orb-spin-mid">
+                  <circle cx="120" cy="120" r="94" stroke="#00F5D4" stroke-opacity="0.72" stroke-width="1.2" />
+                  <circle cx="214" cy="120" r="3.6" fill="#F8FAFC" />
+                  <circle cx="26" cy="120" r="2.6" fill="#00F5D4" />
+                </g>
+              </g>
+
+              <g class="orb-align-b">
+                <g class="orb-spin-inner">
+                  <circle cx="120" cy="120" r="82" stroke="#00BBF9" stroke-opacity="0.65" stroke-width="1" stroke-dasharray="18 10" />
+                  <circle cx="120" cy="38" r="3" fill="#FEE440" />
+                  <circle cx="120" cy="202" r="2.4" fill="#72EFDD" />
+                </g>
+              </g>
+
+              <g class="orb-spin-sat">
+                <circle cx="120" cy="120" r="66" stroke="#72EFDD" stroke-opacity="0.34" stroke-width="0.9" stroke-dasharray="2 8" />
+                <circle cx="176" cy="86" r="2" fill="#00F5D4" />
+                <circle cx="62" cy="152" r="1.8" fill="#FEE440" />
+                <circle cx="96" cy="58" r="1.6" fill="#F8FAFC" />
+              </g>
+            </svg>
+
+            <span class="orb-label">
+              <span class="orb-label__num">01</span>
+              <span class="orb-label__title">Explorer mes Projets</span>
+              <span class="orb-label__sub">Alternance, SAE &amp; études de cas</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- ORBE 02 (HAUT DROIT) : Magenta / Corail Bioluminescent (#F472B6 / #E879F9) -> a-propos.html -->
+        <a
+          class="landmark landmark--coral landmark--orb"
+          href="a-propos.html"
+          data-burst-color="244, 114, 182"
+          data-burst-secondary="232, 121, 249"
+        >
+          <span class="landmark__aura" aria-hidden="true"></span>
+
+          <div class="orb-lens">
+            <span class="orb-nebula" aria-hidden="true"></span>
+
+            <svg class="orb-svg landmark__artwork" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbCoralGrad" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F472B6" />
+                  <stop offset="52%" stop-color="#E879F9" />
+                  <stop offset="100%" stop-color="#C084FC" />
+                </linearGradient>
+              </defs>
+
+              <g class="orb-spin-outer">
+                <circle cx="120" cy="120" r="108" stroke="url(#orbCoralGrad)" stroke-opacity="0.62" stroke-width="1.15" stroke-dasharray="32 12 6 12" />
+                <circle cx="120" cy="12" r="3.4" fill="#F472B6" />
+                <circle cx="228" cy="120" r="2.6" fill="#E879F9" />
+                <circle cx="12" cy="120" r="2.3" fill="#FBCFE8" />
+              </g>
+
+              <g class="orb-align-a">
+                <g class="orb-spin-mid">
+                  <circle cx="120" cy="120" r="94" stroke="#F472B6" stroke-opacity="0.74" stroke-width="1.2" />
+                  <circle cx="214" cy="120" r="3.5" fill="#F8FAFC" />
+                  <circle cx="26" cy="120" r="2.7" fill="#F472B6" />
+                </g>
+              </g>
+
+              <g class="orb-align-b">
+                <g class="orb-spin-inner">
+                  <circle cx="120" cy="120" r="82" stroke="#E879F9" stroke-opacity="0.68" stroke-width="1" stroke-dasharray="16 9" />
+                  <circle cx="120" cy="38" r="3" fill="#E879F9" />
+                  <circle cx="120" cy="202" r="2.5" fill="#F472B6" />
+                </g>
+              </g>
+
+              <g class="orb-spin-sat">
+                <circle cx="120" cy="120" r="66" stroke="#F472B6" stroke-opacity="0.34" stroke-width="0.9" stroke-dasharray="2 8" />
+                <circle cx="174" cy="84" r="2.1" fill="#F472B6" />
+                <circle cx="64" cy="154" r="1.9" fill="#E879F9" />
+                <circle cx="144" cy="60" r="1.7" fill="#F8FAFC" />
+              </g>
+            </svg>
+
+            <span class="orb-label">
+              <span class="orb-label__num">02</span>
+              <span class="orb-label__title">À propos &amp; Parcours</span>
+              <span class="orb-label__sub">BUT Informatique, alternance &amp; veille Tech</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- ORBE 03 (CONTREBAS GAUCHE) : Or Stellaire / Cyan -> competences.html -->
+        <a
+          class="landmark landmark--altar landmark--orb"
+          href="competences.html"
+          data-burst-color="254, 228, 64"
+          data-burst-secondary="0, 245, 212"
+        >
+          <span class="landmark__aura" aria-hidden="true"></span>
+
+          <div class="orb-lens">
+            <span class="orb-nebula" aria-hidden="true"></span>
+
+            <svg class="orb-svg landmark__artwork" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbGoldGrad" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FEE440" />
+                  <stop offset="55%" stop-color="#00F5D4" />
+                  <stop offset="100%" stop-color="#9B5DE5" />
+                </linearGradient>
+              </defs>
+
+              <g class="orb-spin-outer">
+                <circle cx="120" cy="120" r="108" stroke="url(#orbGoldGrad)" stroke-opacity="0.62" stroke-width="1.15" stroke-dasharray="26 10 4 10" />
+                <circle cx="120" cy="12" r="3.4" fill="#FEE440" />
+                <circle cx="228" cy="120" r="2.6" fill="#00F5D4" />
+                <circle cx="12" cy="120" r="2.4" fill="#9B5DE5" />
+              </g>
+
+              <g class="orb-align-a">
+                <g class="orb-spin-mid">
+                  <circle cx="120" cy="120" r="94" stroke="#FEE440" stroke-opacity="0.72" stroke-width="1.15" />
+                  <circle cx="214" cy="120" r="3.4" fill="#FEE440" />
+                  <circle cx="26" cy="120" r="2.5" fill="#F8FAFC" />
+                </g>
+              </g>
+
+              <g class="orb-align-b">
+                <g class="orb-spin-inner">
+                  <circle cx="120" cy="120" r="82" stroke="#00F5D4" stroke-opacity="0.64" stroke-width="1" stroke-dasharray="14 8" />
+                  <circle cx="120" cy="38" r="2.8" fill="#00F5D4" />
+                  <circle cx="120" cy="202" r="2.6" fill="#FEE440" />
+                </g>
+              </g>
+
+              <g class="orb-spin-sat">
+                <circle cx="120" cy="120" r="66" stroke="#FEE440" stroke-opacity="0.34" stroke-width="0.9" stroke-dasharray="3 9" />
+                <circle cx="174" cy="154" r="2" fill="#FEE440" />
+                <circle cx="64" cy="88" r="1.8" fill="#00F5D4" />
+                <circle cx="146" cy="60" r="1.7" fill="#F8FAFC" />
+              </g>
+            </svg>
+
+            <span class="orb-label">
+              <span class="orb-label__num">03</span>
+              <span class="orb-label__title">Mes Compétences</span>
+              <span class="orb-label__sub">Stack Full-Stack &amp; Soft Skills</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- ORBE 04 (CONTREBAS DROIT) : Bleu Électrique / Indigo (#60A5FA / #818CF8) -> contact.html -->
+        <a
+          class="landmark landmark--jelly landmark--orb"
+          href="contact.html"
+          data-burst-color="96, 165, 250"
+          data-burst-secondary="129, 140, 248"
+        >
+          <span class="landmark__aura" aria-hidden="true"></span>
+
+          <div class="orb-lens">
+            <span class="orb-nebula" aria-hidden="true"></span>
+
+            <svg class="orb-svg landmark__artwork" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbIndigoGrad" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#60A5FA" />
+                  <stop offset="52%" stop-color="#818CF8" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+
+              <g class="orb-spin-outer">
+                <circle cx="120" cy="120" r="108" stroke="url(#orbIndigoGrad)" stroke-opacity="0.64" stroke-width="1.15" stroke-dasharray="30 11 5 11" />
+                <circle cx="120" cy="12" r="3.4" fill="#60A5FA" />
+                <circle cx="228" cy="120" r="2.7" fill="#818CF8" />
+                <circle cx="120" cy="228" r="2.3" fill="#38BDF8" />
+              </g>
+
+              <g class="orb-align-a">
+                <g class="orb-spin-mid">
+                  <circle cx="120" cy="120" r="94" stroke="#60A5FA" stroke-opacity="0.76" stroke-width="1.2" />
+                  <circle cx="214" cy="120" r="3.5" fill="#F8FAFC" />
+                  <circle cx="26" cy="120" r="2.7" fill="#60A5FA" />
+                </g>
+              </g>
+
+              <g class="orb-align-b">
+                <g class="orb-spin-inner">
+                  <circle cx="120" cy="120" r="82" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1" stroke-dasharray="15 9" />
+                  <circle cx="120" cy="38" r="3" fill="#818CF8" />
+                  <circle cx="120" cy="202" r="2.5" fill="#60A5FA" />
+                </g>
+              </g>
+
+              <g class="orb-spin-sat">
+                <circle cx="120" cy="120" r="66" stroke="#60A5FA" stroke-opacity="0.36" stroke-width="0.9" stroke-dasharray="2 8" />
+                <circle cx="176" cy="150" r="2.1" fill="#60A5FA" />
+                <circle cx="62" cy="92" r="1.9" fill="#818CF8" />
+                <circle cx="102" cy="58" r="1.7" fill="#F8FAFC" />
+              </g>
+            </svg>
+
+            <span class="orb-label">
+              <span class="orb-label__num">04</span>
+              <span class="orb-label__title">Me Contacter</span>
+              <span class="orb-label__sub">Formulaire direct, GitHub &amp; LinkedIn</span>
+            </span>
+          </div>
+        </a>
+      </nav>
+    </section>
+
+    <!-- Micro-barre d'état discrète en bas de scène -->
+    <footer class="diorama-statusbar" aria-label="Repères du monde Ocearion">
+      <span class="diorama-statusbar__hint">
+        <span class="eyebrow__pulse" aria-hidden="true"></span>
+        Déplacez la souris et sélectionnez un portail dans le décor pour explorer Ocearion
+      </span>
+      <div class="diorama-statusbar__links">
+        <span>© 2026 Alex Moreau</span>
+        <a class="link-inline" href="https://github.com/alex-moreau-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="link-inline" href="https://linkedin.com/in/alex-moreau-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ocearion-core.js" defer></script>
+  <script src="js/diorama.js" defer></script>
+</body>
+</html>

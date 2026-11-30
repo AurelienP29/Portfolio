@@ -1,0 +1,644 @@
+/* ==========================================================================
+   OCEARION — HUB D'EXPLORATION (Scène plein écran index.html)
+   Sans scroll sur desktop · Grille 2x2 tactile sur mobile
+   ========================================================================== */
+
+body.page-sanctuary {
+  min-height: 100dvh;
+}
+
+@media (min-width: 961px) and (min-height: 700px) {
+  body.page-sanctuary {
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.hub-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  padding-block: 0.75rem 1.25rem;
+}
+
+/* Canvas dédié aux éclats/particules qui s'échappent des artefacts au survol */
+.hub-burst-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* ==========================================================================
+   Scène Centrale : Astrolabe + 4 Artefacts en orbite
+   ========================================================================== */
+
+.hub-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1220px;
+  height: min(76dvh, 690px);
+  min-height: 540px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+/* Lignes d'énergie subtiles reliant les 4 artefacts au cœur de l'astrolabe */
+.hub-constellation-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+/* --- Grand Astrolabe Abyssal Central --- */
+.astrolabe-center {
+  position: relative;
+  z-index: 5;
+  width: clamp(320px, 44vmin, 490px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.astrolabe-svg-main {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 28px rgba(0, 245, 212, 0.16));
+}
+
+/* Rotations lentes et fluides des anneaux célestes */
+.ring-outer {
+  transform-origin: 300px 300px;
+  animation: astroSpinCW 68s linear infinite;
+}
+
+.ring-middle {
+  transform-origin: 300px 300px;
+  animation: astroSpinCCW 46s linear infinite;
+}
+
+.ring-inner {
+  transform-origin: 300px 300px;
+  animation: astroSpinCW 30s linear infinite;
+}
+
+.core-pulse {
+  transform-origin: 300px 300px;
+  animation: coreHeartbeat 4.6s ease-in-out infinite;
+}
+
+@keyframes astroSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes astroSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes coreHeartbeat {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Identité centrée dans l'Astrolabe (contraste maximal) */
+.astrolabe-identity {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  padding: 1.35rem 1.25rem;
+  border-radius: 50%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  background: radial-gradient(circle, rgba(3, 7, 18, 0.88) 0%, rgba(5, 13, 29, 0.72) 62%, transparent 100%);
+}
+
+.astrolabe-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 245, 212, 0.12);
+  border: 1px solid rgba(0, 245, 212, 0.38);
+  color: var(--cyan-electric);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.astrolabe-name {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  text-shadow: 0 4px 24px rgba(0, 245, 212, 0.22);
+}
+
+.astrolabe-role {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.25vw, 1.0625rem);
+  font-weight: 600;
+  color: var(--cyan-electric);
+  letter-spacing: 0.01em;
+}
+
+.astrolabe-tagline {
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 28ch;
+}
+
+/* ==========================================================================
+   Les 4 Boutons-Artefacts Flottants
+   ========================================================================== */
+
+.artifacts-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.artifact {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 210px;
+  padding: 0.85rem 0.75rem;
+  border-radius: var(--radius-lg);
+  color: var(--text-main);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  animation: artifactFloat 5.6s ease-in-out infinite;
+  transition: transform 280ms var(--ease-out);
+}
+
+/* Positions orbitales équilibrées autour de l'Astrolabe sur desktop */
+.artifact--crystal {
+  top: 4%;
+  left: 3%;
+  animation-delay: 0s;
+  --artifact-glow: rgba(0, 245, 212, 0.78);
+  --artifact-tint: rgba(0, 245, 212, 0.18);
+}
+
+.artifact--coral {
+  top: 4%;
+  right: 3%;
+  animation-delay: -1.4s;
+  --artifact-glow: rgba(155, 93, 229, 0.78);
+  --artifact-tint: rgba(155, 93, 229, 0.18);
+}
+
+.artifact--armillary {
+  bottom: 4%;
+  left: 3%;
+  animation-delay: -2.8s;
+  --artifact-glow: rgba(254, 228, 64, 0.75);
+  --artifact-tint: rgba(254, 228, 64, 0.16);
+}
+
+.artifact--jellyfish {
+  bottom: 4%;
+  right: 3%;
+  animation-delay: -4.2s;
+  --artifact-glow: rgba(0, 187, 249, 0.82);
+  --artifact-tint: rgba(0, 187, 249, 0.2);
+}
+
+@keyframes artifactFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Zone d'illustration SVG de l'artefact */
+.artifact__visual {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--artifact-tint) 0%, rgba(7, 19, 36, 0.35) 58%, transparent 74%);
+  transition: transform 320ms var(--ease-out), filter 320ms var(--ease-out);
+}
+
+.artifact__svg {
+  width: 122px;
+  height: 122px;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(0, 187, 249, 0.35));
+  transition: transform 320ms var(--ease-out), filter 320ms var(--ease-out);
+}
+
+/* Effet Hover & Focus-Visible : Illumination intense + accélération */
+.artifact:hover,
+.artifact:focus-visible {
+  z-index: 30;
+  text-decoration: none;
+}
+
+.artifact:hover .artifact__visual,
+.artifact:focus-visible .artifact__visual {
+  transform: scale(1.1);
+}
+
+.artifact:hover .artifact__svg,
+.artifact:focus-visible .artifact__svg {
+  filter:
+    drop-shadow(0 0 14px var(--artifact-glow))
+    drop-shadow(0 0 32px var(--artifact-glow));
+}
+
+/* Étiquette claire sous l'artefact (jamais soulignée sauf au survol) */
+.artifact__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 29, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 187, 249, 0.34);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  box-shadow: 0 8px 22px rgba(2, 5, 14, 0.55);
+  transition: border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.artifact:hover .artifact__label,
+.artifact:focus-visible .artifact__label {
+  border-color: var(--cyan-electric);
+  color: var(--cyan-electric);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.28);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan-electric);
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   Animations internes des 4 Artefacts SVG (s'accélèrent au survol)
+   ========================================================================== */
+
+/* 1. Cristal Abyssal : éclats scintillants & respiration */
+.crystal-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkTwinkle 2.8s ease-in-out infinite;
+}
+.crystal-spark--b { animation-delay: -1.1s; }
+.crystal-spark--c { animation-delay: -2s; }
+
+.artifact--crystal:hover .crystal-spark,
+.artifact--crystal:focus-visible .crystal-spark {
+  animation-duration: 0.95s;
+}
+
+@keyframes sparkTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(45deg); }
+}
+
+/* 2. Corail Bioluminescent : spores montantes & légère houle */
+.coral-body {
+  transform-origin: 60px 104px;
+  animation: coralSway 5.5s ease-in-out infinite;
+}
+.coral-spore {
+  animation: sporeRise 3.8s ease-in-out infinite;
+}
+.coral-spore--2 { animation-delay: -1.2s; }
+.coral-spore--3 { animation-delay: -2.4s; }
+
+.artifact--coral:hover .coral-body,
+.artifact--coral:focus-visible .coral-body {
+  animation-duration: 1.9s;
+}
+.artifact--coral:hover .coral-spore,
+.artifact--coral:focus-visible .coral-spore {
+  animation-duration: 1.3s;
+}
+
+@keyframes coralSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes sporeRise {
+  0% { transform: translateY(6px); opacity: 0.25; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-14px); opacity: 0.15; }
+}
+
+/* 3. Sphère Armillaire : anneaux orbitaux en rotation */
+.armillary-ring-1 {
+  transform-origin: 60px 60px;
+  animation: armillarySpin 12s linear infinite;
+}
+.armillary-ring-2 {
+  transform-origin: 60px 60px;
+  animation: armillarySpinRev 9s linear infinite;
+}
+
+.artifact--armillary:hover .armillary-ring-1,
+.artifact--armillary:focus-visible .armillary-ring-1 {
+  animation-duration: 3.2s;
+}
+.artifact--armillary:hover .armillary-ring-2,
+.artifact--armillary:focus-visible .armillary-ring-2 {
+  animation-duration: 2.4s;
+}
+
+@keyframes armillarySpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes armillarySpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* 4. Méduse Cosmique / Balise Stellaire : pulsation & filaments ondulants */
+.jelly-bell {
+  transform-origin: 60px 44px;
+  animation: jellyPulse 3.6s ease-in-out infinite;
+}
+.jelly-tentacle {
+  transform-origin: 60px 58px;
+  animation: tentacleWave 3.2s ease-in-out infinite;
+}
+.jelly-tentacle--alt {
+  animation-delay: -1.5s;
+}
+
+.artifact--jellyfish:hover .jelly-bell,
+.artifact--jellyfish:focus-visible .jelly-bell {
+  animation-duration: 1.2s;
+}
+.artifact--jellyfish:hover .jelly-tentacle,
+.artifact--jellyfish:focus-visible .jelly-tentacle {
+  animation-duration: 1.1s;
+}
+
+@keyframes jellyPulse {
+  0%, 100% { transform: scaleX(1) scaleY(1); }
+  50% { transform: scaleX(1.06) scaleY(0.93); }
+}
+
+@keyframes tentacleWave {
+  0%, 100% { transform: skewX(-4deg); }
+  50% { transform: skewX(5deg); }
+}
+
+/* ==========================================================================
+   Panneau Holographique d'aperçu (apparaît au survol / focus clavier)
+   ========================================================================== */
+
+.artifact-holo {
+  position: absolute;
+  width: 248px;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(4, 12, 26, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 245, 212, 0.48);
+  box-shadow: 0 16px 38px rgba(2, 5, 14, 0.8), 0 0 24px rgba(0, 245, 212, 0.18);
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), visibility 220ms var(--ease-out);
+  z-index: 40;
+}
+
+/* Placement intelligent du panneau pour ne jamais sortir de l'écran */
+.artifact--crystal .artifact-holo,
+.artifact--armillary .artifact-holo {
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  transform: translate(-6px, -50%) scale(0.96);
+}
+
+.artifact--coral .artifact-holo,
+.artifact--jellyfish .artifact-holo {
+  right: calc(100% + 0.5rem);
+  top: 50%;
+  transform: translate(6px, -50%) scale(0.96);
+}
+
+.artifact:hover .artifact-holo,
+.artifact:focus-visible .artifact-holo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.artifact--crystal:hover .artifact-holo,
+.artifact--crystal:focus-visible .artifact-holo,
+.artifact--armillary:hover .artifact-holo,
+.artifact--armillary:focus-visible .artifact-holo {
+  transform: translate(0, -50%) scale(1);
+}
+
+.artifact--coral:hover .artifact-holo,
+.artifact--coral:focus-visible .artifact-holo,
+.artifact--jellyfish:hover .artifact-holo,
+.artifact--jellyfish:focus-visible .artifact-holo {
+  transform: translate(0, -50%) scale(1);
+}
+
+.artifact-holo__code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan-electric);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.artifact-holo__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.3rem;
+}
+
+.artifact-holo__desc {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Micro-barre de pied de scène sur desktop (sans scroll) */
+.hub-statusbar {
+  max-width: var(--container-max);
+  width: 100%;
+  margin-inline: auto;
+  padding: 0.65rem 1rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.hub-statusbar__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.hub-statusbar__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   Responsive Tablette & Mobile : Grille 2x2 parfaitement cliquable au doigt
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .artifact--crystal .artifact-holo,
+  .artifact--armillary .artifact-holo,
+  .artifact--coral .artifact-holo,
+  .artifact--jellyfish .artifact-holo {
+    left: 50%;
+    right: auto;
+    top: calc(100% + 0.5rem);
+    transform: translate(-50%, 6px) scale(0.96);
+  }
+
+  .artifact--crystal:hover .artifact-holo,
+  .artifact--crystal:focus-visible .artifact-holo,
+  .artifact--armillary:hover .artifact-holo,
+  .artifact--armillary:focus-visible .artifact-holo,
+  .artifact--coral:hover .artifact-holo,
+  .artifact--coral:focus-visible .artifact-holo,
+  .artifact--jellyfish:hover .artifact-holo,
+  .artifact--jellyfish:focus-visible .artifact-holo {
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (max-width: 960px) {
+  body.page-sanctuary {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .hub-stage {
+    height: auto;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 1.25rem 2rem;
+  }
+
+  .hub-constellation-links {
+    display: none;
+  }
+
+  .astrolabe-center {
+    width: min(86vw, 360px);
+  }
+
+  .artifacts-orbit {
+    position: static;
+    width: 100%;
+    max-width: 640px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    pointer-events: auto;
+  }
+
+  .artifact {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    min-height: 190px;
+    justify-content: center;
+    padding: 1.15rem 0.85rem;
+    background: var(--crystal-bg);
+    backdrop-filter: var(--blur-card);
+    -webkit-backdrop-filter: var(--blur-card);
+    border: 1px solid var(--crystal-border);
+    box-shadow: var(--shadow-crystal);
+    animation: none;
+  }
+
+  .artifact:hover,
+  .artifact:focus-visible {
+    border-color: var(--cyan-electric);
+    background: var(--crystal-bg-hover);
+  }
+
+  .artifact__visual {
+    width: 96px;
+    height: 96px;
+  }
+
+  .artifact__svg {
+    width: 90px;
+    height: 90px;
+  }
+
+  .artifact__label {
+    font-size: 0.86rem;
+    padding: 0.38rem 0.72rem;
+  }
+
+  /* Sur tactile, on masque le popup flottant pour garder une grille 2x2 ultra-propre */
+  .artifact-holo {
+    display: none;
+  }
+
+  .hub-statusbar {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 1.5rem;
+  }
+}

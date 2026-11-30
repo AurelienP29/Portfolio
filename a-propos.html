@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="À propos d'Alex Moreau — Présentation, parcours BUT Informatique & alternance chez Sogeti, et Observatoire Technologique dans l'univers Ocearion."
+  />
+  <meta name="theme-color" content="#0B132B" />
+  <title>Ocearion · À propos — Alex Moreau, Développeur Informatique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/ocearion.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
+
+  <!-- Arrière-plan atmosphérique bleu/violet étoilé fixe + particules -->
+  <div class="ocearion-stage" aria-hidden="true">
+    <div class="abyss-current abyss-current--one"></div>
+    <div class="abyss-current abyss-current--two"></div>
+    <canvas id="ocearion-canvas" class="ocearion-canvas"></canvas>
+  </div>
+
+  <!-- Barre de navigation flottante -->
+  <header class="hud-header">
+    <div class="hud-bar">
+      <a class="hud-brand" href="index.html" aria-label="Ocearion — Retour à l'accueil">
+        <span class="hud-brand__emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </span>
+        <span>
+          Alex Moreau
+          <span class="hud-brand__sub">Ocearion · À propos</span>
+        </span>
+      </a>
+
+      <button
+        id="hud-toggle"
+        class="hud-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hud-nav"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav id="hud-nav" class="hud-nav" aria-label="Navigation principale">
+        <ul class="hud-list">
+          <li><a class="hud-link" href="index.html">Accueil</a></li>
+          <li><a class="hud-link is-active" href="a-propos.html" aria-current="page">À propos</a></li>
+          <li><a class="hud-link" href="projets.html">Projets</a></li>
+          <li><a class="hud-link" href="competences.html">Compétences</a></li>
+          <li><a class="hud-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <a
+          class="btn btn--gold btn--hud-cv"
+          href="#cv-placeholder"
+          download="CV-Alex-Moreau-BUT-Informatique.pdf"
+          data-cv-trigger
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Télécharger CV (PDF)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Contenu Principal — Présentation, Formation & Observatoire Technologique
+       ==================================================================== -->
+  <main id="contenu-principal">
+    <section class="page-hero" aria-labelledby="about-page-title">
+      <div class="container page-hero__inner">
+        <span class="eyebrow">
+          <span class="eyebrow__pulse" aria-hidden="true"></span>
+          02 · Présentation, Formation &amp; Veille
+        </span>
+        <h1 id="about-page-title" class="page-hero__title">
+          Parcours, <span class="text-gradient-ocearion">ingénierie logicielle</span> et curiosité technique.
+        </h1>
+        <p class="page-hero__lead">
+          Découvrez mon profil d’étudiant en BUT Informatique en alternance, les étapes clés de mon
+          parcours et les sujets que je suis au quotidien dans mon Observatoire Technologique.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <!-- 1. Encadré principal de présentation avec cadre circulaire façon "orbe" -->
+        <article class="frosted-panel about-hero-card" aria-labelledby="story-title">
+          <figure class="orb-avatar">
+            <svg class="orb-avatar__rings" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="avatarOrbGrad" x1="20" y1="20" x2="280" y2="280" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00F5D4" />
+                  <stop offset="50%" stop-color="#F472B6" />
+                  <stop offset="100%" stop-color="#FEE440" />
+                </linearGradient>
+              </defs>
+              <g class="orb-avatar__ring-a">
+                <circle cx="150" cy="150" r="140" stroke="url(#avatarOrbGrad)" stroke-opacity="0.62" stroke-width="1.3" stroke-dasharray="38 14 8 14" />
+                <circle cx="150" cy="10" r="4" fill="#00F5D4" />
+                <circle cx="290" cy="150" r="3.2" fill="#FEE440" />
+              </g>
+              <g class="orb-avatar__ring-b">
+                <ellipse cx="150" cy="150" rx="134" ry="86" transform="rotate(-24 150 150)" stroke="#F472B6" stroke-opacity="0.58" stroke-width="1.15" />
+                <circle cx="272" cy="96" r="3" fill="#F472B6" />
+              </g>
+            </svg>
+
+            <div class="orb-avatar__frame">
+              <div class="orb-avatar__inner">
+                <img
+                  class="orb-avatar__img"
+                  src="assets/avatar-ocearion.svg"
+                  alt="Portrait stylisé d'Alex Moreau dans un cadre circulaire lumineux"
+                  width="400"
+                  height="440"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </figure>
+
+          <div class="about-story">
+            <h2 id="story-title" class="about-story__title">Qui suis-je ?</h2>
+
+            <div class="about-story__body">
+              <p>
+                Étudiant en <strong>3e année de BUT Informatique</strong> (parcours Réalisation
+                d’Applications), je me forme à la conception complète d’applications fiables et rapides.
+              </p>
+              <p>
+                En <strong>alternance chez Sogeti (Capgemini)</strong>, j’interviens sur des projets
+                clients concrets en <strong>développement Full-Stack</strong>, des API sécurisées
+                jusqu’au déploiement conteneurisé.
+              </p>
+              <p>
+                Je m’attache à livrer un <strong>code maintenable et testé</strong>, avec une
+                attention constante portée à la <strong>performance</strong> et à l’<strong>accessibilité</strong>.
+              </p>
+            </div>
+
+            <div class="about-story__actions">
+              <a
+                class="btn btn--gold"
+                href="#cv-placeholder"
+                download="CV-Alex-Moreau-BUT-Informatique.pdf"
+                data-cv-trigger
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Télécharger mon CV (PDF)</span>
+              </a>
+
+              <a class="btn btn--cyan" href="projets.html">
+                <span>Explorer mes projets</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Formation & Parcours : Frise chronologique verticale à nœuds lumineux -->
+        <section class="current-timeline-wrap" aria-labelledby="timeline-heading">
+          <header class="subblock-head">
+            <span class="eyebrow">Formation &amp; Parcours</span>
+            <h2 id="timeline-heading" class="subblock-head__title">Mon itinéraire académique &amp; professionnel</h2>
+            <p class="subblock-head__desc">
+              Une progression continue combinant projets universitaires encadrés (SAE) et mise en pratique en entreprise.
+            </p>
+          </header>
+
+          <ol class="current-timeline" aria-label="Frise chronologique de formation et d'expériences">
+            <li class="frosted-panel current-timeline__item current-timeline__item--highlight">
+              <span class="current-timeline__node" aria-hidden="true"></span>
+              <span class="current-timeline__period">2025 — Aujourd’hui · En poste</span>
+              <h3 class="current-timeline__title">Alternance Développeur Full-Stack</h3>
+              <p class="current-timeline__org">Sogeti (Capgemini) · Lyon</p>
+              <p class="current-timeline__desc">
+                Développement d’un portail client SaaS (React, TypeScript, Node.js, PostgreSQL).
+                Tests automatisés, revues de code en équipe Agile Scrum et déploiements Docker via GitLab CI.
+              </p>
+            </li>
+
+            <li class="frosted-panel current-timeline__item">
+              <span class="current-timeline__node" aria-hidden="true"></span>
+              <span class="current-timeline__period">2024 — 2027</span>
+              <h3 class="current-timeline__title">BUT Informatique — Parcours Réalisation d’Applications</h3>
+              <p class="current-timeline__org">IUT Lyon 1 · Villeurbanne</p>
+              <p class="current-timeline__desc">
+                Conception logicielle orientée objet (Java, Spring), développement web &amp; mobile
+                (React, Vue, Kotlin), bases de données avancées, sécurité applicative et conduite de projets (SAE).
+              </p>
+            </li>
+
+            <li class="frosted-panel current-timeline__item">
+              <span class="current-timeline__node" aria-hidden="true"></span>
+              <span class="current-timeline__period">Printemps 2025 · 10 semaines</span>
+              <h3 class="current-timeline__title">Stage Développeur Web Junior</h3>
+              <p class="current-timeline__org">Atelier Numérique Boréal · Villeurbanne</p>
+              <p class="current-timeline__desc">
+                Refonte responsive et accessible d’un outil interne de suivi de chantiers, puis
+                migration complète de la base de données vers PostgreSQL.
+              </p>
+            </li>
+
+            <li class="frosted-panel current-timeline__item">
+              <span class="current-timeline__node" aria-hidden="true"></span>
+              <span class="current-timeline__period">2024</span>
+              <h3 class="current-timeline__title">Baccalauréat Général — Mention Très Bien</h3>
+              <p class="current-timeline__org">Spécialités NSI (Numérique &amp; Sciences Informatiques) et Mathématiques</p>
+              <p class="current-timeline__desc">
+                Premiers projets en Python, algorithmique, bases du web et structuration de données.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- 3. Veille Informatique : Observatoire Technologique -->
+        <section id="observatoire" aria-labelledby="observatory-heading">
+          <header class="subblock-head">
+            <span class="eyebrow">Veille Informatique</span>
+            <h2 id="observatory-heading" class="subblock-head__title">Observatoire Technologique</h2>
+            <p class="subblock-head__desc">
+              Cliquez sur l’une des 3 fiches ci-dessous pour lire mon résumé de veille et les
+              enseignements que j’applique dans mes développements.
+            </p>
+          </header>
+
+          <div class="observatory-grid">
+            <button
+              class="frosted-panel frosted-panel--interactive watch-relic"
+              type="button"
+              data-watch-id="ia"
+              aria-haspopup="dialog"
+            >
+              <span class="watch-relic__top">
+                <span class="watch-relic__topic">Intelligence Artificielle</span>
+                <span class="watch-relic__date">Sept. 2026</span>
+              </span>
+              <span class="watch-relic__title">
+                Fiabiliser les assistants IA métiers grâce au RAG et à l’évaluation continue
+              </span>
+              <span class="watch-relic__excerpt">
+                Comment ancrer les réponses d’un LLM dans une documentation interne maîtrisée pour
+                limiter les hallucinations en entreprise.
+              </span>
+              <span class="watch-relic__cta">Lire le résumé →</span>
+            </button>
+
+            <button
+              class="frosted-panel frosted-panel--interactive watch-relic"
+              type="button"
+              data-watch-id="cyber"
+              aria-haspopup="dialog"
+            >
+              <span class="watch-relic__top">
+                <span class="watch-relic__topic">Cybersécurité</span>
+                <span class="watch-relic__date">Nov. 2026</span>
+              </span>
+              <span class="watch-relic__title">
+                OWASP API Security : sécuriser ses endpoints dès la conception
+              </span>
+              <span class="watch-relic__excerpt">
+                Prévention des failles d’autorisation (BOLA), validation stricte des schémas et
+                gestion robuste des jetons JWT.
+              </span>
+              <span class="watch-relic__cta">Lire le résumé →</span>
+            </button>
+
+            <button
+              class="frosted-panel frosted-panel--interactive watch-relic"
+              type="button"
+              data-watch-id="dev"
+              aria-haspopup="dialog"
+            >
+              <span class="watch-relic__top">
+                <span class="watch-relic__topic">Développement</span>
+                <span class="watch-relic__date">Oct. 2026</span>
+              </span>
+              <span class="watch-relic__title">
+                Performance Web &amp; Éco-conception : viser moins de 2 secondes sur mobile
+              </span>
+              <span class="watch-relic__excerpt">
+                SVG vectoriels, JavaScript sobre et chargement optimisé pour des interfaces rapides
+                et durables sur tous les appareils.
+              </span>
+              <span class="watch-relic__cta">Lire le résumé →</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale de résumé de veille -->
+  <div
+    id="watch-modal"
+    class="holo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="watch-modal-title"
+    hidden
+  >
+    <div class="holo-modal__backdrop" data-modal-close></div>
+
+    <div class="holo-modal__dialog" tabindex="-1">
+      <div class="holo-modal__topbar">
+        <span id="watch-modal-topic" class="relic-card__meta"></span>
+        <button
+          id="watch-close-btn"
+          class="holo-modal__close"
+          type="button"
+          data-modal-close
+          aria-label="Fermer le résumé de veille"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Fermer</span>
+        </button>
+      </div>
+
+      <div class="holo-modal__content">
+        <h2 id="watch-modal-title" class="holo-modal__title"></h2>
+        <p id="watch-modal-summary" class="holo-modal__lead"></p>
+
+        <section class="holo-block" aria-labelledby="watch-takeaways-h">
+          <h3 id="watch-takeaways-h" class="holo-block__title">Points clés retenus pour ma pratique</h3>
+          <ul id="watch-modal-takeaways" class="holo-list"></ul>
+        </section>
+
+        <div>
+          <a
+            id="watch-modal-source"
+            class="btn btn--cyan"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Consulter la source</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Alex Moreau · Univers <strong>Ocearion</strong></p>
+      <div class="footer-links">
+        <a class="link-inline" href="index.html">Accueil</a>
+        <a class="link-inline" href="projets.html">Projets</a>
+        <a class="link-inline" href="competences.html">Compétences</a>
+        <a class="link-inline" href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ocearion-core.js" defer></script>
+  <script src="js/a-propos.js" defer></script>
+</body>
+</html>

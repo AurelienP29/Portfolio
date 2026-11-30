@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07152B"/>
+      <stop offset="55%" stop-color="#0D2242"/>
+      <stop offset="100%" stop-color="#050B16"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="75%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <rect width="800" height="450" fill="url(#glow1)"/>
+  <!-- Grille subtile -->
+  <g stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/>
+    <line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/>
+    <line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- Fenêtre applicative stylisée -->
+  <rect x="64" y="48" width="672" height="354" rx="16" fill="#0B1931" fill-opacity="0.9" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="64" y="48" width="672" height="40" rx="16" fill="#102546"/>
+  <circle cx="92" cy="68" r="5" fill="#38BDF8" fill-opacity="0.65"/>
+  <circle cx="110" cy="68" r="5" fill="#94A3B8" fill-opacity="0.45"/>
+  <circle cx="128" cy="68" r="5" fill="#94A3B8" fill-opacity="0.3"/>
+  <rect x="260" y="61" width="280" height="14" rx="7" fill="#050B16" fill-opacity="0.7"/>
+  <!-- Sidebar -->
+  <rect x="84" y="108" width="132" height="272" rx="10" fill="#071226" stroke="#38BDF8" stroke-opacity="0.18"/>
+  <rect x="100" y="128" width="96" height="12" rx="6" fill="#38BDF8" fill-opacity="0.55"/>
+  <rect x="100" y="156" width="80" height="10" rx="5" fill="#94A3B8" fill-opacity="0.3"/>
+  <rect x="100" y="180" width="90" height="10" rx="5" fill="#94A3B8" fill-opacity="0.3"/>
+  <rect x="100" y="204" width="72" height="10" rx="5" fill="#94A3B8" fill-opacity="0.3"/>
+  <!-- Cartes KPI -->
+  <rect x="234" y="108" width="152" height="82" rx="10" fill="#0F2344" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <rect x="250" y="124" width="64" height="8" rx="4" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="250" y="144" width="92" height="20" rx="6" fill="#38BDF8" fill-opacity="0.8"/>
+
+  <rect x="402" y="108" width="152" height="82" rx="10" fill="#0F2344" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <rect x="418" y="124" width="72" height="8" rx="4" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="418" y="144" width="84" height="20" rx="6" fill="#34D399" fill-opacity="0.8"/>
+
+  <rect x="570" y="108" width="146" height="82" rx="10" fill="#0F2344" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <rect x="586" y="124" width="68" height="8" rx="4" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="586" y="144" width="76" height="20" rx="6" fill="#F1F5F9" fill-opacity="0.85"/>
+  <!-- Graphique de suivi temps réel -->
+  <rect x="234" y="208" width="482" height="172" rx="10" fill="#071226" stroke="#38BDF8" stroke-opacity="0.22"/>
+  <path d="M258 338 L320 310 L382 322 L444 272 L506 284 L568 244 L630 258 L692 228" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="444" cy="272" r="5" fill="#38BDF8"/>
+  <circle cx="568" cy="244" r="5" fill="#38BDF8"/>
+  <circle cx="692" cy="228" r="6" fill="#FBBF24"/>
+</svg>

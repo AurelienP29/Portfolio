@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Cartographie des savoirs d'Alex Moreau — 4 pôles de compétences illustrés en Orbes Astrolabes (Back-End, Web & Mobile, Bases de données & Systèmes, Soft Skills)."
+  />
+  <meta name="theme-color" content="#0B132B" />
+  <title>Ocearion · Compétences — Alex Moreau, Développeur Informatique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/ocearion.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenu-principal">Aller aux compétences</a>
+
+  <!-- Arrière-plan atmosphérique bleu/violet étoilé fixe + particules -->
+  <div class="ocearion-stage" aria-hidden="true">
+    <div class="abyss-current abyss-current--one"></div>
+    <div class="abyss-current abyss-current--two"></div>
+    <canvas id="ocearion-canvas" class="ocearion-canvas"></canvas>
+  </div>
+
+  <!-- Barre de navigation flottante -->
+  <header class="hud-header">
+    <div class="hud-bar">
+      <a class="hud-brand" href="index.html" aria-label="Ocearion — Retour à l'accueil">
+        <span class="hud-brand__emblem" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </span>
+        <span>
+          Alex Moreau
+          <span class="hud-brand__sub">Ocearion · Compétences</span>
+        </span>
+      </a>
+
+      <button
+        id="hud-toggle"
+        class="hud-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hud-nav"
+        aria-label="Ouvrir le menu de navigation"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav id="hud-nav" class="hud-nav" aria-label="Navigation principale">
+        <ul class="hud-list">
+          <li><a class="hud-link" href="index.html">Accueil</a></li>
+          <li><a class="hud-link" href="a-propos.html">À propos</a></li>
+          <li><a class="hud-link" href="projets.html">Projets</a></li>
+          <li><a class="hud-link is-active" href="competences.html" aria-current="page">Compétences</a></li>
+          <li><a class="hud-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <a
+          class="btn btn--gold btn--hud-cv"
+          href="#cv-placeholder"
+          download="CV-Alex-Moreau-BUT-Informatique.pdf"
+          data-cv-trigger
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Télécharger CV (PDF)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Contenu Principal — Cartographie des savoirs (Esprit Orbes Astrolabes)
+       ==================================================================== -->
+  <main id="contenu-principal">
+    <section class="page-hero" aria-labelledby="skills-page-title">
+      <div class="container page-hero__inner">
+        <span class="eyebrow">
+          <span class="eyebrow__pulse" aria-hidden="true"></span>
+          03 · Cartographie des savoirs
+        </span>
+        <h1 id="skills-page-title" class="page-hero__title">
+          4 pôles de compétences <span class="text-gradient-ocearion">techniques et humaines</span>.
+        </h1>
+        <p class="page-hero__lead">
+          Pas de barres de pourcentage arbitraires : survolez ou sélectionnez n’importe quel tag
+          lumineux dans chaque pôle pour consulter son contexte d’application concret et les projets associés.
+        </p>
+      </div>
+    </section>
+
+    <section class="page-section" aria-label="Pôles de compétences illustrés en Orbes Astrolabes">
+      <div class="container skills-orbs-grid">
+
+        <!-- PÔLE 01 : Développement Applicatif & Back-End (Orbe Cyan / Or) -->
+        <article class="frosted-panel skill-pole skill-pole--cyan" aria-labelledby="pole-backend-h">
+          <header class="skill-pole__head">
+            <div class="mini-orb" aria-hidden="true">
+              <span class="mini-orb__glow"></span>
+              <svg class="mini-orb__svg" viewBox="0 0 80 80" fill="none">
+                <g class="mini-orb__ring-a">
+                  <circle cx="40" cy="40" r="35" stroke="#00F5D4" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="18 8 4 8" />
+                  <circle cx="40" cy="5" r="2.4" fill="#00F5D4" />
+                  <circle cx="75" cy="40" r="2" fill="#FEE440" />
+                </g>
+                <g class="mini-orb__ring-b">
+                  <ellipse cx="40" cy="40" rx="28" ry="15" transform="rotate(-28 40 40)" stroke="#00BBF9" stroke-opacity="0.75" stroke-width="1.1" />
+                  <circle cx="65" cy="27" r="2" fill="#F8FAFC" />
+                </g>
+              </svg>
+              <span class="mini-orb__num">01</span>
+            </div>
+            <div>
+              <h2 id="pole-backend-h" class="skill-pole__title">Développement Applicatif &amp; Back-End</h2>
+              <p class="skill-pole__sub">Logique métier, API REST sécurisées et tests automatisés</p>
+            </div>
+          </header>
+
+          <div class="skill-orb-tags" role="group" aria-label="Tags Développement Applicatif et Back-End">
+            <button class="skill-orb-tag" type="button" data-skill="nodejs" aria-pressed="true">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Node.js</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="java" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Java 21</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="spring" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Spring Boot</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="python" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Python / FastAPI</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="apirest" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>API REST &amp; Sécurité</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="tests" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Tests unitaires</span>
+            </button>
+          </div>
+
+          <div class="pole-context" aria-live="polite">
+            <div class="pole-context__head">
+              <span class="pole-context__name" data-pole-name>Node.js</span>
+              <span class="pole-context__badge" data-pole-badge>Alternance (Quotidien)</span>
+            </div>
+            <p class="pole-context__text" data-pole-text></p>
+            <div class="pole-context__links" data-pole-links></div>
+          </div>
+        </article>
+
+        <!-- PÔLE 02 : Développement Web & Mobile (Orbe Magenta / Corail) -->
+        <article class="frosted-panel skill-pole skill-pole--coral" aria-labelledby="pole-web-h">
+          <header class="skill-pole__head">
+            <div class="mini-orb" aria-hidden="true">
+              <span class="mini-orb__glow"></span>
+              <svg class="mini-orb__svg" viewBox="0 0 80 80" fill="none">
+                <g class="mini-orb__ring-a">
+                  <circle cx="40" cy="40" r="35" stroke="#F472B6" stroke-opacity="0.72" stroke-width="1.2" stroke-dasharray="16 8 4 8" />
+                  <circle cx="40" cy="5" r="2.4" fill="#F472B6" />
+                  <circle cx="75" cy="40" r="2" fill="#E879F9" />
+                </g>
+                <g class="mini-orb__ring-b">
+                  <ellipse cx="40" cy="40" rx="28" ry="15" transform="rotate(28 40 40)" stroke="#E879F9" stroke-opacity="0.75" stroke-width="1.1" />
+                  <circle cx="15" cy="27" r="2" fill="#F8FAFC" />
+                </g>
+              </svg>
+              <span class="mini-orb__num">02</span>
+            </div>
+            <div>
+              <h2 id="pole-web-h" class="skill-pole__title">Développement Web &amp; Mobile</h2>
+              <p class="skill-pole__sub">Interfaces modernes, fluides, accessibles et mobiles</p>
+            </div>
+          </header>
+
+          <div class="skill-orb-tags" role="group" aria-label="Tags Développement Web et Mobile">
+            <button class="skill-orb-tag" type="button" data-skill="react" aria-pressed="true">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>React</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="typescript" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>TypeScript</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="vue" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Vue 3 &amp; PWA</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="angular" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Angular</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="kotlin" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Kotlin (Android)</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="wcag" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>HTML5 / CSS3 / WCAG</span>
+            </button>
+          </div>
+
+          <div class="pole-context" aria-live="polite">
+            <div class="pole-context__head">
+              <span class="pole-context__name" data-pole-name>React</span>
+              <span class="pole-context__badge" data-pole-badge>Alternance (Quotidien)</span>
+            </div>
+            <p class="pole-context__text" data-pole-text></p>
+            <div class="pole-context__links" data-pole-links></div>
+          </div>
+        </article>
+
+        <!-- PÔLE 03 : Bases de données & Systèmes (Orbe Or Stellaire / Cyan) -->
+        <article class="frosted-panel skill-pole skill-pole--gold" aria-labelledby="pole-data-h">
+          <header class="skill-pole__head">
+            <div class="mini-orb" aria-hidden="true">
+              <span class="mini-orb__glow"></span>
+              <svg class="mini-orb__svg" viewBox="0 0 80 80" fill="none">
+                <g class="mini-orb__ring-a">
+                  <circle cx="40" cy="40" r="35" stroke="#FEE440" stroke-opacity="0.72" stroke-width="1.2" stroke-dasharray="14 7 4 7" />
+                  <circle cx="40" cy="5" r="2.4" fill="#FEE440" />
+                  <circle cx="75" cy="40" r="2" fill="#00F5D4" />
+                </g>
+                <g class="mini-orb__ring-b">
+                  <ellipse cx="40" cy="40" rx="28" ry="15" transform="rotate(-24 40 40)" stroke="#00F5D4" stroke-opacity="0.72" stroke-width="1.1" />
+                  <circle cx="65" cy="29" r="2" fill="#FEE440" />
+                </g>
+              </svg>
+              <span class="mini-orb__num">03</span>
+            </div>
+            <div>
+              <h2 id="pole-data-h" class="skill-pole__title">Bases de données &amp; Systèmes</h2>
+              <p class="skill-pole__sub">Modélisation, performance SQL, Docker et CI/CD</p>
+            </div>
+          </header>
+
+          <div class="skill-orb-tags" role="group" aria-label="Tags Bases de données et Systèmes">
+            <button class="skill-orb-tag" type="button" data-skill="postgresql" aria-pressed="true">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>PostgreSQL</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="mysql" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>MySQL</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="redis" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Redis &amp; TimescaleDB</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="docker" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Docker</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="cicd" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Git &amp; GitLab CI</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="linux" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Linux &amp; Bash</span>
+            </button>
+          </div>
+
+          <div class="pole-context" aria-live="polite">
+            <div class="pole-context__head">
+              <span class="pole-context__name" data-pole-name>PostgreSQL</span>
+              <span class="pole-context__badge" data-pole-badge>Alternance &amp; SAE</span>
+            </div>
+            <p class="pole-context__text" data-pole-text></p>
+            <div class="pole-context__links" data-pole-links></div>
+          </div>
+        </article>
+
+        <!-- PÔLE 04 : Savoir-être / Soft Skills (Orbe Bleu Électrique / Indigo) -->
+        <article class="frosted-panel skill-pole skill-pole--indigo" aria-labelledby="pole-soft-h">
+          <header class="skill-pole__head">
+            <div class="mini-orb" aria-hidden="true">
+              <span class="mini-orb__glow"></span>
+              <svg class="mini-orb__svg" viewBox="0 0 80 80" fill="none">
+                <g class="mini-orb__ring-a">
+                  <circle cx="40" cy="40" r="35" stroke="#60A5FA" stroke-opacity="0.74" stroke-width="1.2" stroke-dasharray="18 8 4 8" />
+                  <circle cx="40" cy="5" r="2.4" fill="#60A5FA" />
+                  <circle cx="75" cy="40" r="2" fill="#818CF8" />
+                </g>
+                <g class="mini-orb__ring-b">
+                  <ellipse cx="40" cy="40" rx="28" ry="15" transform="rotate(24 40 40)" stroke="#818CF8" stroke-opacity="0.76" stroke-width="1.1" />
+                  <circle cx="15" cy="29" r="2" fill="#F8FAFC" />
+                </g>
+              </svg>
+              <span class="mini-orb__num">04</span>
+            </div>
+            <div>
+              <h2 id="pole-soft-h" class="skill-pole__title">Savoir-être (Soft Skills)</h2>
+              <p class="skill-pole__sub">Collaboration Agile, autonomie et communication claire</p>
+            </div>
+          </header>
+
+          <div class="skill-orb-tags" role="group" aria-label="Tags Savoir-être et Soft Skills">
+            <button class="skill-orb-tag" type="button" data-skill="agile" aria-pressed="true">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Gestion Agile (Scrum)</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="equipe" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Travail en équipe</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="autonomie" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Autonomie</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="resolution" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Résolution de problèmes</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="communication" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Communication claire</span>
+            </button>
+            <button class="skill-orb-tag" type="button" data-skill="veille" aria-pressed="false">
+              <span class="skill-orb-tag__dot" aria-hidden="true"></span><span>Veille technologique</span>
+            </button>
+          </div>
+
+          <div class="pole-context" aria-live="polite">
+            <div class="pole-context__head">
+              <span class="pole-context__name" data-pole-name>Gestion de projet Agile (Scrum)</span>
+              <span class="pole-context__badge" data-pole-badge>Alternance (Sogeti)</span>
+            </div>
+            <p class="pole-context__text" data-pole-text></p>
+            <div class="pole-context__links" data-pole-links></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Alex Moreau · Univers <strong>Ocearion</strong></p>
+      <div class="footer-links">
+        <a class="link-inline" href="index.html">Accueil</a>
+        <a class="link-inline" href="a-propos.html">À propos</a>
+        <a class="link-inline" href="projets.html">Projets</a>
+        <a class="link-inline" href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/ocearion-core.js" defer></script>
+  <script src="js/competences.js" defer></script>
+</body>
+</html>

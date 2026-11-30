@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071429"/>
+      <stop offset="55%" stop-color="#10284D"/>
+      <stop offset="100%" stop-color="#050B16"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="65%" cy="35%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg4)"/>
+  <rect width="800" height="450" fill="url(#glow4)"/>
+  <!-- Carte principale PWA -->
+  <rect x="94" y="56" width="420" height="338" rx="16" fill="#0B1931" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="122" y="86" width="160" height="14" rx="7" fill="#38BDF8" fill-opacity="0.75"/>
+  <rect x="122" y="116" width="364" height="10" rx="5" fill="#94A3B8" fill-opacity="0.35"/>
+  <!-- Options de quiz -->
+  <rect x="122" y="152" width="364" height="46" rx="10" fill="#071226" stroke="#38BDF8" stroke-opacity="0.25"/>
+  <rect x="122" y="210" width="364" height="46" rx="10" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="122" y="268" width="364" height="46" rx="10" fill="#071226" stroke="#38BDF8" stroke-opacity="0.25"/>
+  <!-- Barre de progression -->
+  <rect x="122" y="344" width="364" height="12" rx="6" fill="#071226"/>
+  <rect x="122" y="344" width="265" height="12" rx="6" fill="#38BDF8"/>
+  <!-- Aperçu mobile associé -->
+  <rect x="546" y="84" width="160" height="282" rx="22" fill="#0B1931" fill-opacity="0.95" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="602" y="100" width="48" height="6" rx="3" fill="#94A3B8" fill-opacity="0.4"/>
+  <rect x="566" y="126" width="120" height="64" rx="10" fill="#102546" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <rect x="566" y="204" width="120" height="44" rx="8" fill="#071226" stroke="#34D399" stroke-opacity="0.5"/>
+  <rect x="566" y="260" width="120" height="44" rx="8" fill="#071226" stroke="#38BDF8" stroke-opacity="0.25"/>
+  <rect x="582" y="324" width="88" height="24" rx="12" fill="#38BDF8" fill-opacity="0.8"/>
+</svg>

@@ -1,0 +1,1317 @@
+/* ==========================================================================
+   OCEARION — STYLES DES 4 PAGES INTERNES
+   Panneaux verre givré sombre : rgba(10, 22, 42, 0.72) · blur(14px)
+   Bordures lumineuses fines et arrondies · Esprit Orbes Astrolabes
+   ========================================================================== */
+
+/* --- En-tête des pages internes --- */
+.page-hero {
+  padding-block: clamp(2.75rem, 5.5vw, 4.25rem) clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.page-hero__inner {
+  max-width: 780px;
+  display: grid;
+  gap: 1rem;
+}
+
+.page-hero__title {
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(3, 7, 18, 0.55);
+}
+
+.page-hero__lead {
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  line-height: 1.72;
+  color: #E2E8F0;
+}
+
+.page-section {
+  padding-bottom: clamp(4.25rem, 7vw, 6.25rem);
+}
+
+/* Panneau de base verre givré sombre aux bordures lumineuses fines et arrondies */
+.frosted-panel {
+  position: relative;
+  background: rgba(10, 22, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 245, 212, 0.24);
+  border-radius: 1.35rem;
+  box-shadow: 0 16px 40px rgba(3, 8, 22, 0.55), inset 0 1px 0 rgba(248, 250, 252, 0.08);
+  transition: transform var(--t-base), border-color var(--t-base), box-shadow var(--t-base), background-color var(--t-base);
+}
+
+.frosted-panel--interactive:hover {
+  transform: translateY(-4px);
+  background: rgba(12, 28, 52, 0.8);
+  border-color: rgba(0, 245, 212, 0.52);
+  box-shadow: 0 22px 48px rgba(3, 8, 22, 0.68), 0 0 28px rgba(0, 245, 212, 0.16);
+}
+
+/* ==========================================================================
+   1. PAGE PROJETS : Cartes spacieuses arrondies & Lueur dorée Alternance
+   ========================================================================== */
+
+.relic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.relic-filter-btn {
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(0, 245, 212, 0.28);
+  background: rgba(10, 22, 42, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.relic-filter-btn:hover {
+  color: var(--text-main);
+  border-color: var(--cyan-electric);
+  background: rgba(0, 245, 212, 0.14);
+}
+
+.relic-filter-btn[aria-pressed="true"] {
+  background: var(--cyan-electric);
+  color: var(--text-dark);
+  border-color: var(--cyan-electric);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.35);
+}
+
+.relics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.relic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 22, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 187, 249, 0.28);
+  border-radius: 1.4rem;
+  box-shadow: 0 18px 42px rgba(3, 8, 22, 0.58), inset 0 1px 0 rgba(248, 250, 252, 0.08);
+  overflow: hidden;
+  transition: transform var(--t-base), border-color var(--t-base), box-shadow var(--t-base), background-color var(--t-base);
+}
+
+.relic-card[hidden] {
+  display: none;
+}
+
+.relic-card:hover {
+  transform: translateY(-5px);
+  background: rgba(12, 28, 52, 0.82);
+  border-color: rgba(0, 245, 212, 0.56);
+  box-shadow: 0 24px 52px rgba(3, 8, 22, 0.72), 0 0 32px rgba(0, 245, 212, 0.16);
+}
+
+/* Première carte mise en avant : lueur dorée (#FEE440) */
+.relic-card--featured {
+  border: 1.5px solid rgba(254, 228, 64, 0.72);
+  box-shadow:
+    0 20px 48px rgba(3, 8, 22, 0.65),
+    0 0 34px rgba(254, 228, 64, 0.18),
+    inset 0 1px 0 rgba(254, 228, 64, 0.22);
+}
+
+.relic-card--featured:hover {
+  border-color: var(--star-gold);
+  box-shadow:
+    0 24px 54px rgba(3, 8, 22, 0.76),
+    0 0 42px rgba(254, 228, 64, 0.3);
+}
+
+/* Visuel 16:9 arrondi avec léger zoom au survol */
+.relic-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 1rem 1rem 0;
+  border-radius: 0.95rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 187, 249, 0.3);
+  background: #071324;
+}
+
+.relic-card--featured .relic-card__media {
+  border-color: rgba(254, 228, 64, 0.5);
+}
+
+.relic-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out);
+}
+
+.relic-card:hover .relic-card__img {
+  transform: scale(1.045);
+}
+
+.relic-badge-pro {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 16, 36, 0.92);
+  border: 1px solid var(--star-gold);
+  color: var(--star-gold);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(2, 5, 14, 0.72), 0 0 16px rgba(254, 228, 64, 0.28);
+}
+
+.relic-badge-pro__star {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--star-gold);
+  box-shadow: 0 0 10px var(--star-gold);
+}
+
+.relic-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 1rem;
+  padding: 1.45rem 1.6rem 1.6rem;
+}
+
+.relic-card__meta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.32rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 245, 212, 0.12);
+  border: 1px solid rgba(0, 245, 212, 0.34);
+  color: var(--cyan-electric);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.relic-card__title {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.relic-card__desc {
+  font-size: var(--fs-sm);
+  line-height: 1.72;
+  color: #E2E8F0;
+  flex-grow: 1;
+}
+
+.relic-card__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding-top: 0.25rem;
+}
+
+.relic-card__actions .btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+}
+
+.relic-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid rgba(248, 250, 252, 0.12);
+}
+
+/* ==========================================================================
+   Modale verre givré sombre (Projets & Observatoire Technologique)
+   ========================================================================== */
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.holo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--t-base), visibility var(--t-base);
+}
+
+.holo-modal[hidden] {
+  display: none;
+}
+
+.holo-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.holo-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 12, 28, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.holo-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 880px;
+  max-height: min(90dvh, 880px);
+  overflow-y: auto;
+  background: rgba(10, 22, 42, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 245, 212, 0.48);
+  border-radius: 1.4rem;
+  box-shadow: 0 28px 72px rgba(2, 5, 14, 0.85), 0 0 40px rgba(0, 245, 212, 0.18);
+  transform: translateY(16px) scale(0.985);
+  transition: transform var(--t-base);
+}
+
+.holo-modal.is-open .holo-modal__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.holo-modal__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.25rem, 3vw, 2rem);
+  background: rgba(8, 17, 34, 0.95);
+  border-bottom: 1px solid rgba(0, 187, 249, 0.28);
+}
+
+.holo-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  background: rgba(0, 245, 212, 0.12);
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-fast), border-color var(--t-fast);
+}
+
+.holo-modal__close:hover {
+  background: rgba(0, 245, 212, 0.26);
+  border-color: var(--cyan-electric);
+}
+
+.holo-modal__content {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 1.75rem;
+}
+
+.holo-modal__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.holo-modal__preview {
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 187, 249, 0.36);
+  background: #071324;
+}
+
+.holo-modal__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.holo-modal__summary {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.holo-modal__title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.holo-modal__lead {
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: #E2E8F0;
+}
+
+.holo-modal__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.holo-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.holo-block {
+  padding: 1.25rem 1.35rem;
+  border-radius: 1rem;
+  background: rgba(6, 15, 30, 0.68);
+  border: 1px solid rgba(0, 187, 249, 0.22);
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.holo-block--full {
+  grid-column: 1 / -1;
+}
+
+.holo-block__title {
+  font-size: 1.05rem;
+  color: var(--cyan-electric);
+}
+
+.holo-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.holo-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: var(--fs-sm);
+  line-height: 1.62;
+  color: #E2E8F0;
+}
+
+.holo-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan-electric);
+}
+
+.holo-list strong {
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+.holo-role {
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: #E2E8F0;
+}
+
+.holo-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   2. PAGE COMPÉTENCES : 4 Pôles illustrés en Orbes Astrolabes
+   ========================================================================== */
+
+.skills-orbs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.skill-pole {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding: clamp(1.5rem, 2.8vw, 2.1rem);
+  --pole-accent: #00F5D4;
+  --pole-aura: rgba(0, 245, 212, 0.26);
+}
+
+.skill-pole--cyan {
+  --pole-accent: #00F5D4;
+  --pole-aura: rgba(0, 245, 212, 0.26);
+  border-color: rgba(0, 245, 212, 0.3);
+}
+
+.skill-pole--coral {
+  --pole-accent: #F472B6;
+  --pole-aura: rgba(232, 121, 249, 0.26);
+  border-color: rgba(244, 114, 182, 0.32);
+}
+
+.skill-pole--gold {
+  --pole-accent: #FEE440;
+  --pole-aura: rgba(254, 228, 64, 0.24);
+  border-color: rgba(254, 228, 64, 0.3);
+}
+
+.skill-pole--indigo {
+  --pole-accent: #60A5FA;
+  --pole-aura: rgba(129, 140, 248, 0.28);
+  border-color: rgba(96, 165, 250, 0.34);
+}
+
+.skill-pole__head {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(248, 250, 252, 0.12);
+}
+
+/* Mini Orbe Astrolabe rotatif illustrant chaque pôle */
+.mini-orb {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.mini-orb__glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pole-aura) 0%, transparent 72%);
+  filter: blur(6px);
+}
+
+.mini-orb__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mini-orb__ring-a {
+  transform-origin: 40px 40px;
+  animation: miniOrbCW 24s linear infinite;
+}
+
+.mini-orb__ring-b {
+  transform-origin: 40px 40px;
+  animation: miniOrbCCW 16s linear infinite;
+}
+
+.skill-pole:hover .mini-orb__ring-a {
+  animation-duration: 9s;
+}
+
+.skill-pole:hover .mini-orb__ring-b {
+  animation-duration: 6s;
+}
+
+@keyframes miniOrbCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes miniOrbCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.mini-orb__num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pole-accent);
+  text-shadow: 0 0 12px var(--pole-aura);
+}
+
+.skill-pole__title {
+  font-size: 1.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.skill-pole__sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Tags lumineux des compétences (sans barres de pourcentage) */
+.skill-orb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-orb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.45rem 0.92rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  background: rgba(6, 15, 32, 0.72);
+  color: #F8FAFC;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--t-fast), border-color var(--t-fast), background-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.skill-orb-tag__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pole-accent);
+  box-shadow: 0 0 8px var(--pole-accent);
+  flex-shrink: 0;
+}
+
+.skill-orb-tag:hover,
+.skill-orb-tag:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--pole-accent);
+  background: rgba(14, 34, 64, 0.92);
+  box-shadow: 0 0 18px var(--pole-aura);
+}
+
+.skill-orb-tag[aria-pressed="true"] {
+  border-color: var(--pole-accent);
+  background: rgba(14, 36, 68, 0.95);
+  box-shadow: inset 0 0 0 1px var(--pole-accent), 0 0 20px var(--pole-aura);
+  font-weight: 700;
+}
+
+/* Encadré intégré de contexte d'application concret */
+.pole-context {
+  margin-top: auto;
+  padding: 1.05rem 1.2rem;
+  border-radius: 1rem;
+  background: rgba(6, 15, 30, 0.68);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  border-left: 3px solid var(--pole-accent);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pole-context__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pole-context__name {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--pole-accent);
+}
+
+.pole-context__badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #CBD5E1;
+}
+
+.pole-context__text {
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: #E2E8F0;
+}
+
+.pole-context__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.pole-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 34px;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 187, 249, 0.14);
+  border: 1px solid rgba(0, 187, 249, 0.35);
+  color: #F8FAFC;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+
+.pole-project-link:hover {
+  border-color: var(--pole-accent);
+  color: var(--pole-accent);
+  background: rgba(0, 245, 212, 0.12);
+  text-decoration: underline;
+  text-decoration-color: var(--pole-accent);
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   3. PAGE À PROPOS : Cadre Circulaire façon Orbe, Frise & Observatoire
+   ========================================================================== */
+
+.about-hero-card {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* Cadre circulaire façon "Orbe Astrolabe" pour l'avatar */
+.orb-avatar {
+  position: relative;
+  width: min(100%, 285px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.orb-avatar__rings {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(0, 245, 212, 0.32));
+}
+
+.orb-avatar__ring-a {
+  transform-origin: 150px 150px;
+  animation: miniOrbCW 32s linear infinite;
+}
+
+.orb-avatar__ring-b {
+  transform-origin: 150px 150px;
+  animation: miniOrbCCW 22s linear infinite;
+}
+
+.orb-avatar__frame {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  height: 78%;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #00F5D4 0%, #F472B6 52%, #FEE440 100%);
+  box-shadow: 0 16px 40px rgba(3, 8, 22, 0.7), 0 0 28px rgba(0, 245, 212, 0.25);
+}
+
+.orb-avatar__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #0B132B;
+}
+
+.orb-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-story {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.about-story__title {
+  font-size: var(--fs-xl);
+}
+
+.about-story__body {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.about-story__body p {
+  font-size: var(--fs-base);
+  line-height: 1.72;
+  color: #E2E8F0;
+}
+
+.about-story__body strong {
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+.about-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.subblock-head {
+  max-width: 720px;
+  margin-bottom: 2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.subblock-head__title {
+  font-size: var(--fs-2xl);
+}
+
+.subblock-head__desc {
+  font-size: var(--fs-sm);
+  color: #E2E8F0;
+}
+
+/* Frise Chronologique verticale ponctuée de petits nœuds lumineux */
+.current-timeline-wrap {
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.current-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+  padding-left: 2.5rem;
+}
+
+.current-timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 12px;
+  bottom: 12px;
+  width: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FEE440 0%, #00F5D4 40%, #F472B6 75%, #60A5FA 100%);
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.4);
+}
+
+.current-timeline__item {
+  position: relative;
+  padding: 1.5rem 1.75rem;
+}
+
+.current-timeline__node {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.75rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F8FAFC 0%, var(--cyan-electric) 52%, #0B132B 100%);
+  border: 2px solid var(--cyan-electric);
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.72);
+}
+
+.current-timeline__item--highlight {
+  border-color: rgba(254, 228, 64, 0.52);
+}
+
+.current-timeline__item--highlight .current-timeline__node {
+  background: radial-gradient(circle at 35% 35%, #FFFBEB 0%, var(--star-gold) 55%, #0B132B 100%);
+  border-color: var(--star-gold);
+  box-shadow: 0 0 18px rgba(254, 228, 64, 0.8);
+}
+
+.current-timeline__period {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--cyan-electric);
+  margin-bottom: 0.35rem;
+}
+
+.current-timeline__item--highlight .current-timeline__period {
+  color: var(--star-gold);
+}
+
+.current-timeline__title {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.current-timeline__org {
+  font-size: var(--fs-sm);
+  color: #F8FAFC;
+  font-weight: 500;
+  margin-bottom: 0.55rem;
+}
+
+.current-timeline__desc {
+  font-size: var(--fs-sm);
+  line-height: 1.68;
+  color: #E2E8F0;
+}
+
+/* Observatoire Technologique (Veille Informatique) */
+.observatory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.watch-relic {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.85rem;
+  padding: 1.55rem;
+  width: 100%;
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+.watch-relic__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.watch-relic__topic {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 114, 182, 0.14);
+  border: 1px solid rgba(244, 114, 182, 0.38);
+  color: #F9A8D4;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.watch-relic__date {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #CBD5E1;
+}
+
+.watch-relic__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #F8FAFC;
+}
+
+.watch-relic:hover .watch-relic__title {
+  color: var(--cyan-electric);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan-electric);
+  text-underline-offset: 4px;
+}
+
+.watch-relic__excerpt {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: #CBD5E1;
+  flex-grow: 1;
+}
+
+.watch-relic__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--cyan-electric);
+  padding-top: 0.45rem;
+}
+
+/* ==========================================================================
+   4. PAGE CONTACT : Formulaire Verre Givré & Panneau Réseaux
+   ========================================================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+.terminal-console {
+  overflow: hidden;
+  border-color: rgba(96, 165, 250, 0.36);
+}
+
+.terminal-console__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  background: rgba(7, 16, 34, 0.78);
+  border-bottom: 1px solid rgba(96, 165, 250, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #93C5FD;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.terminal-console__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.terminal-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.4);
+}
+
+.terminal-dot--active {
+  background: var(--cyan-electric);
+  box-shadow: 0 0 10px var(--cyan-electric);
+}
+
+.terminal-form {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.terminal-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.terminal-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.terminal-label {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.terminal-required {
+  color: var(--star-gold);
+}
+
+.terminal-input,
+.terminal-textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.78rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  background: rgba(6, 14, 29, 0.82);
+  color: #F8FAFC;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.terminal-textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+
+.terminal-input::placeholder,
+.terminal-textarea::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.terminal-input:hover,
+.terminal-textarea:hover {
+  border-color: #60A5FA;
+}
+
+.terminal-input:focus-visible,
+.terminal-textarea:focus-visible {
+  border-color: var(--cyan-electric);
+  box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.24);
+  outline: none;
+}
+
+.rgpd-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 0.85rem;
+  background: rgba(6, 14, 29, 0.65);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  cursor: pointer;
+}
+
+.rgpd-check__input {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.1rem;
+  accent-color: var(--cyan-electric);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rgpd-check__text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #E2E8F0;
+}
+
+.terminal-feedback {
+  min-height: 1.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.terminal-feedback--success {
+  color: var(--cyan-electric);
+}
+
+.terminal-feedback--error {
+  color: #FCA5A5;
+}
+
+/* Panneau latéral Contact */
+.contact-sidebar {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.direct-channel {
+  padding: 1.65rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.direct-channel__title {
+  font-size: 1.25rem;
+}
+
+.email-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.95rem;
+  background: rgba(6, 14, 29, 0.78);
+  border: 1px solid rgba(0, 245, 212, 0.32);
+}
+
+.email-box__addr {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: #F8FAFC;
+  word-break: break-all;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cyan-electric);
+  background: rgba(0, 245, 212, 0.14);
+  color: var(--cyan-electric);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--t-fast), background-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.btn-copy:hover {
+  background: var(--cyan-electric);
+  color: var(--text-dark);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+}
+
+.btn-copy.is-copied {
+  background: var(--cyan-electric);
+  color: var(--text-dark);
+  transform: scale(1.04);
+  box-shadow: 0 0 24px rgba(0, 245, 212, 0.55);
+}
+
+.social-stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.beacon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.95rem 1.25rem;
+  border-radius: 1.05rem;
+  background: rgba(10, 22, 42, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  color: #F8FAFC;
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition: transform var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast), background-color var(--t-fast);
+}
+
+.beacon-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan-electric);
+  background: rgba(14, 34, 64, 0.88);
+  box-shadow: 0 12px 28px rgba(3, 8, 22, 0.65), 0 0 22px rgba(0, 245, 212, 0.2);
+  text-decoration: none;
+}
+
+.beacon-btn:hover .beacon-btn__label {
+  color: var(--cyan-electric);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan-electric);
+  text-underline-offset: 4px;
+}
+
+.beacon-btn--gold {
+  background: rgba(254, 228, 64, 0.14);
+  border-color: rgba(254, 228, 64, 0.65);
+}
+
+.beacon-btn--gold:hover {
+  background: rgba(254, 228, 64, 0.24);
+  border-color: var(--star-gold);
+  box-shadow: 0 12px 28px rgba(3, 8, 22, 0.65), 0 0 26px rgba(254, 228, 64, 0.3);
+}
+
+.beacon-btn--gold:hover .beacon-btn__label {
+  color: var(--star-gold);
+  text-decoration-color: var(--star-gold);
+}
+
+.beacon-btn__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.beacon-btn__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(96, 165, 250, 0.16);
+  color: #60A5FA;
+  flex-shrink: 0;
+}
+
+.beacon-btn--gold .beacon-btn__icon {
+  background: rgba(254, 228, 64, 0.18);
+  color: var(--star-gold);
+}
+
+.beacon-btn__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #CBD5E1;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Responsive Pages Internes
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .observatory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .relics-grid,
+  .skills-orbs-grid,
+  .holo-modal__hero,
+  .holo-modal__grid,
+  .about-hero-card,
+  .observatory-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .relic-card__actions,
+  .terminal-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-orb__ring-a,
+  .mini-orb__ring-b,
+  .orb-avatar__ring-a,
+  .orb-avatar__ring-b {
+    animation: none !important;
+  }
+}
