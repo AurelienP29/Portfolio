@@ -10,178 +10,157 @@
   const SKILLS_DATA = {
     // Pôle 01 : Développement Applicatif & Back-End
     java: {
-      name: 'Java 21',
-      badge: 'IUT & Projets',
-      context: 'Programmation orientée objet avancée, patrons de conception et algorithmes d’optimisation sous contraintes pour la planification automatique.',
-      projects: [{ label: 'AetherPlan (SAE BUT3)', href: 'projets.html?projet=aetherplan' }],
+      name: 'Java (Langage principal, POO, architecture)',
+      badge: 'Alternance & BUT',
+      context: 'Langage principal utilisé au quotidien : programmation orientée objet, architecture applicative propre, maintenance et évolution de logiciels métiers chez Sogeti.',
+      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
     },
-    spring: {
-      name: 'Spring Boot',
-      badge: 'SAE & Entreprise',
-      context: 'Développement d’API REST sécurisées, validation métier, persistance JPA/Hibernate et documentation automatique OpenAPI.',
-      projects: [{ label: 'AetherPlan (SAE BUT3)', href: 'projets.html?projet=aetherplan' }],
-    },
-    nodejs: {
-      name: 'Node.js',
-      badge: 'Alternance (Quotidien)',
-      context: 'Création de services Back-End TypeScript (Express / NestJS), authentification OAuth2/JWT et exports PDF/CSV en production chez Sogeti.',
-      projects: [
-        { label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' },
-        { label: 'KronoLab (SAE BUT2)', href: 'projets.html?projet=kronolab' },
-      ],
+    csharp: {
+      name: 'C# (Applicatif & Unity)',
+      badge: 'Applicatif & Jeux vidéo',
+      context: 'Développement applicatif structuré et expérimentation autour des architectures moteurs Unity, de la physique temps réel et des mécaniques interactives.',
+      projects: [{ label: 'Veille Jeux Vidéo (Observatoire)', href: 'a-propos.html#observatoire' }],
     },
     python: {
-      name: 'Python & FastAPI',
-      badge: 'Projet personnel',
-      context: 'Pipelines d’ingestion et de normalisation de données ouvertes avec Pydantic et API REST rapide (< 45 ms).',
-      projects: [{ label: 'AbyssWatch (Perso)', href: 'projets.html?projet=abysswatch' }],
+      name: 'Python (Scripting & traitement)',
+      badge: 'Scripting & Algorithmique',
+      context: 'Écriture de scripts d’automatisation, traitement de données et prototypage rapide d’algorithmes.',
+      projects: [{ label: '24h des IUT Informatique', href: 'projets.html?projet=iut24h' }],
     },
-    apirest: {
-      name: 'API REST & Sécurité',
-      badge: 'Production',
-      context: 'Conception API-first, gestion fine des rôles (RBAC), pagination par curseur et respect des bonnes pratiques OWASP.',
+    nodejs: {
+      name: 'Node.js / Express',
+      badge: 'Full-Stack & Automatisation',
+      context: 'Conception d’API REST modulaires (avec Prisma & MongoDB) et développement de services automatisés hébergés en continu.',
       projects: [
-        { label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' },
-        { label: 'AbyssWatch (Perso)', href: 'projets.html?projet=abysswatch' },
+        { label: 'Aevum (Hub Productivité)', href: 'projets.html?projet=aevum' },
+        { label: 'ZepBot (Bot Discord Cloud)', href: 'projets.html?projet=zepbot' },
       ],
     },
-    tests: {
-      name: 'Tests unitaires (JUnit / Jest)',
-      badge: 'Entreprise & SAE',
-      context: 'Tests automatisés unitaires et d’intégration lancés dans les pipelines CI/CD pour fiabiliser chaque livraison.',
-      projects: [
-        { label: 'AetherPlan (84 % couverture)', href: 'projets.html?projet=aetherplan' },
-        { label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' },
-      ],
+    php: {
+      name: 'PHP',
+      badge: 'Alternance (Sogeti)',
+      context: 'Maintenance évolutive, diagnostic d’anomalies et développement de correctifs back-end sur une application métier interne.',
+      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
     },
 
-    // Pôle 02 : Développement Web & Mobile
-    typescript: {
-      name: 'TypeScript',
-      badge: 'Alternance (Quotidien)',
-      context: 'Typage strict partagé entre Front-End et Back-End pour sécuriser le travail en équipe et accélérer la maintenance.',
-      projects: [{ label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' }],
+    // Pôle 02 : Web, Mobile & Interfaces
+    htmlcss: {
+      name: 'HTML5 / CSS3',
+      badge: 'Interfaces & Ocearion',
+      context: 'Structuration sémantique, mises en page modernes Grid/Flexbox, animations fluides et direction artistique sur mesure (univers Ocearion).',
+      projects: [
+        { label: 'Portfolio Ocearion', href: 'index.html' },
+        { label: 'Aevum (Interface Web)', href: 'projets.html?projet=aevum' },
+      ],
     },
-    react: {
-      name: 'React',
-      badge: 'Alternance (Quotidien)',
-      context: 'Développement de tableaux de bord métiers réactifs, composants réutilisables et gestion fluide de filtres multicritères pour 120 opérateurs.',
-      projects: [{ label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' }],
-    },
-    vue: {
-      name: 'Vue 3 & PWA',
-      badge: 'SAE BUT2',
-      context: 'Application web progressive installable avec Service Worker et IndexedDB permettant la révision 100 % hors connexion.',
-      projects: [{ label: 'KronoLab (SAE BUT2)', href: 'projets.html?projet=kronolab' }],
-    },
-    angular: {
-      name: 'Angular',
-      badge: 'SAE BUT3',
-      context: 'Interface d’administration de plannings avec formulaires réactifs, détection de conflits et consommation typée de l’API.',
-      projects: [{ label: 'AetherPlan (SAE BUT3)', href: 'projets.html?projet=aetherplan' }],
+    javascript: {
+      name: 'JavaScript',
+      badge: 'Web & Automatisation',
+      context: 'Interactions dynamiques côté client (Canvas, modales accessibles, parallaxe) et scripts d’automatisation avancée avec Puppeteer.',
+      projects: [
+        { label: 'ZepBot (Puppeteer & Cloud)', href: 'projets.html?projet=zepbot' },
+        { label: '24h des IUT Informatique', href: 'projets.html?projet=iut24h' },
+      ],
     },
     kotlin: {
-      name: 'Kotlin (Android)',
-      badge: 'SAE BUT2',
-      context: 'Développement du compagnon Android de KronoLab avec stockage local Room et synchronisation automatique au retour du réseau.',
-      projects: [{ label: 'KronoLab (SAE BUT2)', href: 'projets.html?projet=kronolab' }],
+      name: 'Kotlin & Jetpack Compose (Android natif)',
+      badge: 'Développement Mobile',
+      context: 'Conception d’applications Android natives modernes avec interfaces déclaratives Jetpack Compose et synchronisation fluide avec une API back-end.',
+      projects: [{ label: 'Aevum (Application Mobile)', href: 'projets.html?projet=aevum' }],
     },
-    wcag: {
-      name: 'HTML5, CSS3 & Accessibilité WCAG',
-      badge: 'Production & Portfolio',
-      context: 'Balises sémantiques, contrastes WCAG AA/AAA, navigation clavier complète et chargement ultra-rapide (< 3 s).',
+    uiux: {
+      name: 'Design UI/UX & Responsive',
+      badge: 'Expérience Utilisateur',
+      context: 'Conception d’interfaces modulaires claires, lisibles sur desktop comme sur mobile, alliant identité visuelle marquée et confort d’utilisation.',
       projects: [
-        { label: 'KronoLab (100/100 Accessibilité)', href: 'projets.html?projet=kronolab' },
+        { label: 'Aevum (Design Ocearion)', href: 'projets.html?projet=aevum' },
         { label: 'Portfolio Ocearion', href: 'index.html' },
       ],
     },
 
-    // Pôle 03 : Bases de données & Systèmes
-    postgresql: {
-      name: 'PostgreSQL',
-      badge: 'Alternance & SAE',
-      context: 'Modélisation relationnelle, requêtes analytiques et création d’index composites ayant réduit les temps de recherche de 85 % sur Pelagos.',
-      projects: [
-        { label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' },
-        { label: 'AetherPlan (SAE BUT3)', href: 'projets.html?projet=aetherplan' },
-      ],
+    // Pôle 03 : Données, Systèmes & DevOps
+    sql: {
+      name: 'MySQL & PostgreSQL',
+      badge: 'Alternance & BUT',
+      context: 'Modélisation relationnelle, requêtes SQL complexes et diagnostic direct d’anomalies en base de données en environnement d’entreprise.',
+      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
     },
-    mysql: {
-      name: 'MySQL',
-      badge: 'IUT & SAE',
-      context: 'Conception de schémas relationnels, requêtes optimisées et migrations pour applications web étudiantes.',
-      projects: [{ label: 'KronoLab (SAE BUT2)', href: 'projets.html?projet=kronolab' }],
-    },
-    redis: {
-      name: 'Redis & TimescaleDB',
-      badge: 'Projet personnel',
-      context: 'Stockage de séries temporelles océanographiques et cache distribué abaissant la latence médiane de l’API sous 45 ms.',
-      projects: [{ label: 'AbyssWatch (Perso)', href: 'projets.html?projet=abysswatch' }],
-    },
-    docker: {
-      name: 'Docker & Compose',
-      badge: 'Alternance',
-      context: 'Conteneurisation reproductible des environnements de développement et de production (multi-stage builds).',
-      projects: [
-        { label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' },
-        { label: 'AbyssWatch (Perso)', href: 'projets.html?projet=abysswatch' },
-      ],
-    },
-    cicd: {
-      name: 'Git & GitLab CI',
-      badge: 'Alternance (Quotidien)',
-      context: 'Workflow GitFlow, revues de Merge Requests, exécution automatique des tests, linters et builds Docker.',
-      projects: [{ label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' }],
+    mongodb: {
+      name: 'MongoDB & Prisma ORM',
+      badge: 'Full-Stack Perso',
+      context: 'Modélisation orientée documents et accès typé aux données via Prisma ORM pour synchroniser efficacement web et mobile.',
+      projects: [{ label: 'Aevum (Hub Productivité)', href: 'projets.html?projet=aevum' }],
     },
     linux: {
-      name: 'Linux & Bash',
+      name: 'Linux (Ubuntu)',
+      badge: 'Administration & Hébergement',
+      context: 'Administration de machines virtuelles Ubuntu en ligne de commande, gestion des tâches cron, des services et des ressources limitées (RAM/CPU).',
+      projects: [{ label: 'ZepBot (VM Ubuntu)', href: 'projets.html?projet=zepbot' }],
+    },
+    git: {
+      name: 'Git / GitHub',
       badge: 'Quotidien',
-      context: 'Scripting d’automatisation, déploiement sur serveurs Linux, diagnostic réseau et gestion de services.',
-      projects: [{ label: 'AbyssWatch (Perso)', href: 'projets.html?projet=abysswatch' }],
+      context: 'Gestion de versions rigoureuse, travail collaboratif en branches sans conflit et suivi propre des livraisons en entreprise comme en compétition.',
+      projects: [
+        { label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' },
+        { label: '24h des IUT Informatique', href: 'projets.html?projet=iut24h' },
+      ],
+    },
+    cloud: {
+      name: 'Déploiement Cloud (Oracle Cloud, Vercel, Render)',
+      badge: 'Production & Hébergement',
+      context: 'Mise en ligne et maintien en condition opérationnelle d’applications web, d’API et de bots hébergés en continu sur le cloud.',
+      projects: [
+        { label: 'ZepBot (Oracle Cloud)', href: 'projets.html?projet=zepbot' },
+        { label: 'Aevum (Full-Stack)', href: 'projets.html?projet=aevum' },
+      ],
+    },
+    virtualisation: {
+      name: 'Virtualisation',
+      badge: 'Systèmes & Lab',
+      context: 'Création, configuration et isolation d’environnements Linux et de machines virtuelles pour le développement, les tests et le déploiement.',
+      projects: [{ label: 'ZepBot (VM Oracle Cloud)', href: 'projets.html?projet=zepbot' }],
     },
 
-    // Pôle 04 : Savoir-être (Soft Skills)
+    // Pôle 04 : Savoir-être & Méthodes (Soft Skills)
     equipe: {
-      name: 'Travail en équipe',
-      badge: 'Entreprise & SAE',
-      context: 'Collaboration fluide avec développeurs seniors, Product Owners et designers : entraide, pair programming et revues de code bienveillantes.',
+      name: 'Travail en équipe & Communication',
+      badge: 'Entreprise & Compétition',
+      context: 'Collaboration fluide avec les équipes métiers et techniques chez Sogeti, et coordination efficace en équipe lors des défis de programmation.',
       projects: [
-        { label: 'Pelagos (Équipe de 5)', href: 'projets.html?projet=pelagos' },
-        { label: 'AetherPlan (Équipe de 4)', href: 'projets.html?projet=aetherplan' },
+        { label: '24h des IUT (Médaille d’Or)', href: 'projets.html?projet=iut24h' },
+        { label: 'Alternance Sogeti', href: 'projets.html?projet=sogeti' },
       ],
+    },
+    stress: {
+      name: 'Gestion du stress (éprouvée aux 24h des IUT)',
+      badge: 'Médaille d’Or 2024',
+      context: 'Capacité à garder les idées claires, prioriser l’essentiel et livrer un logiciel complet sous forte contrainte de temps pendant 24 heures non-stop.',
+      projects: [{ label: '1ère Place — 24h des IUT', href: 'projets.html?projet=iut24h' }],
     },
     autonomie: {
-      name: 'Autonomie & Initiative',
+      name: 'Autonomie & Résolution de problèmes',
       badge: 'Alternance & Solo',
-      context: 'Investigation méthodique des anomalies, proposition d’architectures documentées et capacité à mener un projet complet de A à Z.',
-      projects: [{ label: 'AbyssWatch (Solo)', href: 'projets.html?projet=abysswatch' }],
-    },
-    agile: {
-      name: 'Gestion de projet Agile (Scrum)',
-      badge: 'Alternance (Sogeti)',
-      context: 'Participation active aux rituels Scrum (daily, sprint planning, démos clients, rétrospectives) et suivi des tickets Jira.',
-      projects: [{ label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' }],
-    },
-    resolution: {
-      name: 'Résolution de problèmes',
-      badge: 'Force clé',
-      context: 'Démarche analytique sur des sujets complexes : optimisation SQL, placement sous contraintes et synchronisation hors ligne.',
+      context: 'Traitement autonome de tickets complexes, diagnostic méthodique des bugs et conduite intégrale de projets personnels de la conception au déploiement.',
       projects: [
-        { label: 'Pelagos (-85 % latence)', href: 'projets.html?projet=pelagos' },
-        { label: 'AetherPlan (Algorithme)', href: 'projets.html?projet=aetherplan' },
+        { label: 'Alternance Sogeti', href: 'projets.html?projet=sogeti' },
+        { label: 'Aevum (Solo)', href: 'projets.html?projet=aevum' },
       ],
     },
-    communication: {
-      name: 'Communication claire',
-      badge: 'Technique & Métier',
-      context: 'Vulgarisation des enjeux techniques pour des interlocuteurs non-techniques, documentation soignée et soutenances claires.',
-      projects: [{ label: 'Pelagos (Alternance)', href: 'projets.html?projet=pelagos' }],
+    rigueur: {
+      name: 'Rigueur & Qualité logicielle',
+      badge: 'Méthode',
+      context: 'Souci constant de la non-régression, de la clarté du code et de la fiabilité des applications mises entre les mains des utilisateurs.',
+      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
     },
-    veille: {
-      name: 'Veille technologique',
-      badge: 'Continue',
-      context: 'Suivi régulier de l’actualité IA (RAG/LLM), cybersécurité (OWASP) et performance web pour maintenir des pratiques modernes.',
-      projects: [{ label: 'Observatoire Technologique', href: 'a-propos.html#observatoire' }],
+    creativite: {
+      name: 'Curiosité créative',
+      badge: 'Univers Ocearion & Veille',
+      context: 'Envie d’allier ingénierie logicielle sérieuse et univers graphiques immersifs (comme Ocearion), nourrie par une veille active en IA, sécurité et jeu vidéo.',
+      projects: [
+        { label: 'Observatoire Technologique', href: 'a-propos.html#observatoire' },
+        { label: 'Aevum (Design Ocearion)', href: 'projets.html?projet=aevum' },
+      ],
     },
   };
 
@@ -234,5 +213,88 @@
     });
   };
 
-  document.addEventListener('DOMContentLoaded', initSkillPoles);
+  const initMiniOrbHover = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const poles = Array.from(document.querySelectorAll('.skill-pole'));
+    if (poles.length === 0) return;
+
+    const BASE_RATE = 1;
+    const HOVER_RATE = -2.5;
+    const LERP_FACTOR = 0.1;
+
+    poles.forEach((pole) => {
+      const rings = Array.from(pole.querySelectorAll('.mini-orb__ring-a, .mini-orb__ring-b'));
+      if (rings.length === 0) return;
+
+      let currentRate = BASE_RATE;
+      let targetRate = BASE_RATE;
+      let rafId = null;
+
+      const getRingAnimations = () =>
+        rings.flatMap((ring) => (typeof ring.getAnimations === 'function' ? ring.getAnimations() : []));
+
+      // Décale currentTime d'un multiple entier de la durée pour permettre
+      // une lecture inversée (playbackRate < 0) sans jamais atteindre 0 ni sauter d'angle.
+      const ensureReverseHeadroom = (anims) => {
+        anims.forEach((anim) => {
+          const timing = anim.effect && typeof anim.effect.getComputedTiming === 'function'
+            ? anim.effect.getComputedTiming()
+            : null;
+          const duration = timing && typeof timing.duration === 'number' ? timing.duration : 0;
+          if (duration > 0 && typeof anim.currentTime === 'number' && anim.currentTime < duration * 100) {
+            anim.currentTime += duration * 1000;
+          }
+        });
+      };
+
+      const applyRate = (anims, rate) => {
+        anims.forEach((anim) => {
+          if (typeof anim.updatePlaybackRate === 'function') {
+            anim.updatePlaybackRate(rate);
+          } else {
+            anim.playbackRate = rate;
+          }
+        });
+      };
+
+      const step = () => {
+        const anims = getRingAnimations();
+        if (anims.length === 0) {
+          rafId = null;
+          return;
+        }
+
+        const diff = targetRate - currentRate;
+        if (Math.abs(diff) < 0.015) {
+          currentRate = targetRate;
+          applyRate(anims, currentRate);
+          rafId = null;
+          return;
+        }
+
+        currentRate += diff * LERP_FACTOR;
+        applyRate(anims, currentRate);
+        rafId = window.requestAnimationFrame(step);
+      };
+
+      const transitionTo = (nextTarget) => {
+        targetRate = nextTarget;
+        if (nextTarget < 0) {
+          ensureReverseHeadroom(getRingAnimations());
+        }
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(step);
+        }
+      };
+
+      pole.addEventListener('mouseenter', () => transitionTo(HOVER_RATE));
+      pole.addEventListener('mouseleave', () => transitionTo(BASE_RATE));
+    });
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initSkillPoles();
+    initMiniOrbHover();
+  });
 })();

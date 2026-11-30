@@ -10,43 +10,43 @@
 
   const WATCH_ARTICLES = {
     ia: {
-      topic: 'Intelligence Artificielle · Sept. 2026',
-      title: 'Fiabiliser les assistants IA métiers grâce au RAG et à l’évaluation continue',
+      topic: 'Intelligence Artificielle · Source : TLDR AI',
+      title: 'Intelligence Artificielle & Agents de Code',
       summary:
-        'L’intégration de modèles de langage (LLM) dans des outils d’entreprise nécessite d’ancrer les réponses dans une base documentaire maîtrisée (Retrieval-Augmented Generation) plutôt que de se fier uniquement aux connaissances internes du modèle.',
+        'Suivi des nouveaux modèles de langage et de leur intégration dans les IDE pour accélérer le développement, automatiser les tâches répétitives et renforcer la compréhension de bases de code complexes tout en gardant un contrôle humain strict.',
       takeaways: [
-        'Découpage intelligent des documents (chunking sémantique) et recherche hybride vectorielle + mots-clés.',
-        'Citations explicites des sources pour permettre à l’utilisateur humain de vérifier chaque réponse.',
-        'Mise en place de jeux de tests d’évaluation automatisés pour détecter les hallucinations lors des mises à jour.',
+        'Évaluation régulière des nouveaux modèles et agents de code intégrés aux IDE modernes.',
+        'Utilisation raisonnée pour le prototypage, le diagnostic d’erreurs et la rédaction de tests, avec relecture systématique du code généré.',
+        'Veille sur les bonnes pratiques de prompting technique et de contextualisation de dépôt.',
       ],
-      sourceUrl: 'https://huggingface.co/blog',
-      sourceLabel: 'Consulter la source (Hugging Face Blog)',
+      sourceUrl: 'https://tldr.tech/ai',
+      sourceLabel: 'Consulter la source (TLDR AI)',
     },
     cyber: {
-      topic: 'Cybersécurité · Nov. 2026',
-      title: 'OWASP API Security : sécuriser ses endpoints dès la conception',
+      topic: 'Cybersécurité · Source : CERT-FR / ANSSI',
+      title: 'Vulnérabilités & Sécurité Applicative',
       summary:
-        'Les failles d’autorisation au niveau des objets (BOLA) restent la vulnérabilité numéro 1 des API REST modernes. Adopter une approche Security by Design dès le maquettage de l’API évite des correctifs coûteux en production.',
+        'Veille hebdomadaire sur les failles critiques (CVE) publiées par le CERT-FR et les recommandations de l’ANSSI afin d’appliquer au quotidien les bonnes pratiques de sécurisation des architectures web et des bases de données.',
       takeaways: [
-        'Vérification systématique des droits sur chaque ressource côté serveur (jamais uniquement côté Front-End).',
-        'Validation stricte des schémas d’entrée (Zod / Pydantic / Bean Validation) et limitation de débit (rate limiting).',
-        'Rotation courte des jetons JWT, cookies HttpOnly et journalisation des événements sensibles.',
+        'Suivi des bulletins d’alerte et avis de vulnérabilités (CVE) touchant Java, PHP, Node.js et les SGBD relationnels.',
+        'Protection systématique contre les injections SQL, failles XSS/CSRF et mauvaises configurations d’accès.',
+        'Maintien à jour des dépendances et principe du moindre privilège sur les comptes applicatifs et serveurs Linux.',
       ],
-      sourceUrl: 'https://owasp.org/API-Security/',
-      sourceLabel: 'Consulter la source (OWASP API Security)',
+      sourceUrl: 'https://www.cert.ssi.gouv.fr/',
+      sourceLabel: 'Consulter la source (CERT-FR / ANSSI)',
     },
-    dev: {
-      topic: 'Développement · Oct. 2026',
-      title: 'Performance Web & Éco-conception : viser moins de 2 secondes sur mobile',
+    gamedev: {
+      topic: 'Jeux Vidéo & Moteurs · Source : Game Developer',
+      title: 'Ingénierie & Développement de Jeux Vidéo',
       summary:
-        'Un site rapide consomme moins d’énergie, convertit mieux et reste accessible sur tous les réseaux. En privilégiant le HTML/CSS natif, les SVG vectoriels et un JavaScript parcimonieux, on atteint facilement 95–100 sur Lighthouse.',
+        'Observation des architectures moteurs (Unity/C#), de la physique temps réel et des techniques de rendu interactif pour nourrir à la fois ma culture d’architecture logicielle et la direction artistique de mes interfaces.',
       takeaways: [
-        'Éviter d’importer un framework lourd lorsqu’une interaction native HTML/CSS/Vanilla JS suffit.',
-        'Optimiser les polices (preconnect + display=swap) et charger les médias hors écran en lazy-loading.',
-        'Respecter prefers-reduced-motion et mettre en pause les animations Canvas hors onglet actif.',
+        'Étude des patrons d’architecture temps réel (boucle de jeu, composants, séparation logique/rendu) sous Unity et C#.',
+        'Exploration des shaders, des systèmes de particules et de la parallaxe 2.5D pour créer des expériences visuelles immersives.',
+        'Réutilisation des principes d’optimisation frame-rate et de fluidité dans mes projets web (dont l’univers Ocearion).',
       ],
-      sourceUrl: 'https://web.dev/learn/performance',
-      sourceLabel: 'Consulter la source (web.dev Performance)',
+      sourceUrl: 'https://www.gamedeveloper.com/',
+      sourceLabel: 'Consulter la source (Game Developer)',
     },
   };
 

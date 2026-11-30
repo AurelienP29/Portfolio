@@ -369,7 +369,7 @@ body.page-diorama .hud-bar {
 }
 
 /* Ancrage précis sur les reliefs du diorama sur desktop */
-/* 1. Amas Cristallin Géant — gauche, émergeant du récif moyen */
+/* 1. À propos & Parcours — gauche haute (Orbe Cyan / Or) */
 .landmark--crystal {
   left: clamp(3%, 5.5vw, 8%);
   top: 26%;
@@ -379,7 +379,7 @@ body.page-diorama .hud-bar {
   --lm-accent: #00F5D4;
 }
 
-/* 2. À propos & Parcours — droite haute (Orbe Magenta / Corail) */
+/* 2. Explorer mes Projets — droite haute (Orbe Magenta / Corail) */
 .landmark--coral {
   right: clamp(3%, 5.5vw, 8%);
   top: 26%;

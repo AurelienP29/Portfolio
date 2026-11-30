@@ -27,7 +27,7 @@
     };
 
     copyBtn.addEventListener('click', async () => {
-      const email = emailEl.textContent.trim();
+      const email = emailEl.textContent.trim() || 'aurelien.paillard29@gmail.com';
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(email);

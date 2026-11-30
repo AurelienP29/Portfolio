@@ -8,137 +8,143 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const PROJECTS_DATA = {
-    pelagos: {
-      title: 'Pelagos — Portail de suivi logistique',
-      context: '2025–2026 · Alternance (Sogeti) · Équipe Agile de 5',
-      image: 'assets/projects/pelagos-preview.svg',
-      imageAlt: 'Aperçu du tableau de bord Pelagos de suivi logistique en temps réel',
-      lead: 'Application métier utilisée quotidiennement par 120 opérateurs pour suivre l’avancement des expéditions, déclarer un incident en quelques secondes et produire des bilans d’activité fiables.',
-      demoLabel: 'Demander une démo privée',
+    sogeti: {
+      title: "Maintenance & Évolution d'un Logiciel Métier Interne (Sogeti)",
+      context: 'Alternance • Depuis Août 2026 · Entreprise (Sogeti)',
+      image: 'assets/projects/sogeti-preview.svg',
+      imageAlt: "Illustration du logiciel métier interne maintenu et fait évoluer chez Sogeti",
+      lead: "Contribution au maintien en condition opérationnelle et à l'évolution d'une application interne utilisée au quotidien par les équipes. Analyse des besoins métiers, résolution d'anomalies et ajout de nouvelles fonctionnalités.",
+      demoLabel: 'Discuter de cette expérience',
       demoUrl: 'contact.html',
       demoExternal: false,
-      githubUrl: 'https://github.com/alex-moreau-dev/pelagos-showcase',
+      githubLabel: 'Projet interne confidentiel',
+      githubUrl: null,
       features: [
-        'Tableau de bord en direct avec filtres multicritères (statut, entrepôt, transporteur, priorité).',
-        'Parcours guidé de déclaration d’incidents avec suivi horodaté et alertes automatiques.',
-        'Gestion fine des droits (opérateur, superviseur, administrateur) via OAuth2/JWT.',
-        'Export PDF et CSV des bilans mensuels pour les comités de direction.',
+        'Analyse des besoins métiers et traduction en évolutions fonctionnelles adaptées aux équipes.',
+        'Traitement autonome des tickets de maintenance corrective et évolutive.',
+        'Diagnostic des anomalies applicatives et investigation directe en base de données MySQL.',
+        'Développement et validation des correctifs front-end et back-end (Java / PHP).',
       ],
-      role: 'Développeur Full-Stack en alternance chez Sogeti (Capgemini). J’ai conçu la bibliothèque de composants React/TypeScript, développé 60 % des endpoints REST Node.js/PostgreSQL, rédigé les tests d’intégration et automatisé le déploiement Docker sur GitLab CI.',
+      role: 'Alternant Développeur Informatique chez Sogeti. Traitement autonome des tickets, diagnostic des bugs en base de données et développement des correctifs front/back tout en respectant les standards internes.',
       challenges: [
         {
-          problem: 'Recherches lentes sur plus de 400 000 expéditions archivées',
-          solution: 'Création d’index composites PostgreSQL et pagination par curseur, abaissant le temps de réponse médian de 920 ms à 140 ms (-85 %).',
+          problem: 'Appréhender une base de code existante conséquente',
+          solution: 'Lecture méthodique de l’architecture, traçage des flux métiers et documentation progressive des modules critiques avant toute modification.',
         },
         {
-          problem: 'Modifications simultanées d’un même incident par deux opérateurs',
-          solution: 'Mise en place d’un verrouillage optimiste (versioning) accompagné d’une notification visuelle non bloquante.',
+          problem: 'Garantir la non-régression lors des correctifs',
+          solution: 'Reproduction systématique des anomalies en environnement contrôlé, vérifications croisées en base MySQL et validation rigoureuse avant livraison via Git.',
         },
       ],
       evolutions: [
-        'Mode hors ligne léger sur tablette pour les équipes en zone de quai.',
-        'Connecteurs webhook temps réel vers l’ERP client pour synchroniser les retours.',
+        'Poursuite de la modernisation progressive des modules clés de l’application.',
+        'Renforcement de la documentation technique et des scénarios de tests de non-régression.',
       ],
-      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'GitLab CI'],
+      stack: ['Java', 'PHP', 'MySQL', 'Git'],
     },
-    aetherplan: {
-      title: 'AetherPlan — Planificateur de soutenances',
-      context: '2026 · IUT (SAE BUT3) · Équipe de 4',
-      image: 'assets/projects/aetherplan-preview.svg',
-      imageAlt: 'Aperçu de l’interface de planification AetherPlan',
-      lead: 'Outil conçu pour la scolarité d’un département d’IUT afin d’organiser automatiquement les salles et jurys de soutenances sans aucun conflit horaire.',
-      demoLabel: 'Voir la démo en ligne',
-      demoUrl: 'https://aetherplan-demo.example.com',
-      demoExternal: true,
-      githubUrl: 'https://github.com/alex-moreau-dev/aetherplan',
+    iut24h: {
+      title: '1ère Place — Les 24h des IUT Informatique',
+      context: "Compétition Nationale • 2024 • Médaille d'Or · Équipe BUT Informatique",
+      image: 'assets/projects/iut24h-preview.svg',
+      imageAlt: 'Illustration de la solution logicielle gagnante des 24h des IUT Informatique',
+      lead: "Conception et développement d'une solution logicielle complète en équipe dans le cadre d'un défi national de programmation de 24 heures non-stop. Première place obtenue au classement général.",
+      demoLabel: 'Échanger sur ce défi',
+      demoUrl: 'contact.html',
+      demoExternal: false,
+      githubLabel: "Code hébergé par l'organisation",
+      githubUrl: null,
       features: [
-        'Import CSV en un clic des étudiants, enseignants, disponibilités et capacités de salles.',
-        'Génération automatique d’un planning complet sans double réservation.',
-        'Ajustement manuel par glisser-déposer avec détection instantanée des conflits.',
-        'Export iCalendar (.ics) compatible Google Calendar, Outlook et Apple Calendar.',
+        'Résolution d’épreuves d’algorithmique et de développement web sous contrainte de temps réel.',
+        'Architecture logicielle mise en place rapidement pour livrer une solution fonctionnelle et complète.',
+        'Répartition claire des tâches et intégration continue du code de toute l’équipe sur 24 heures.',
+        'Première place au classement général national parmi les équipes d’IUT Informatique.',
       ],
-      role: 'Référent Back-End & Architecture au sein d’une équipe de 4 étudiants. Modélisation PostgreSQL, API REST Java 21 / Spring Boot documentée sous OpenAPI, conception de l’algorithme de placement et maintien d’une couverture de tests JUnit 5 à 84 %.',
+      role: "Membre de l'équipe d'étudiants en BUT Informatique sur 24h continues. Architecture rapide, développement des fonctionnalités clés et coordination technique pour maintenir le rythme jusqu'à la livraison finale.",
       challenges: [
         {
-          problem: 'Calcul trop long lors du placement simultané de 90 soutenances et 25 jurys',
-          solution: 'Combinaison d’une heuristique gloutonne et d’un backtracking borné produisant un planning optimal en moins de 1,2 seconde.',
+          problem: 'Gérer la fatigue et la pression sur 24 heures continues',
+          solution: 'Organisation par cycles courts, priorisation stricte des fonctionnalités à forte valeur et entraide constante au sein de l’équipe.',
         },
         {
-          problem: 'Développement parallèle Front-End / Back-End sur un sprint universitaire de 6 semaines',
-          solution: 'Démarche API-first avec contrat OpenAPI figé en semaine 1 et serveur de mocks automatisé.',
+          problem: 'Fusionner le code sans conflit sous forte contrainte de temps',
+          solution: 'Découpage clair des responsabilités, conventions simples et points de synchronisation fréquents pour intégrer chaque module sereinement.',
         },
       ],
       evolutions: [
-        'Envoi automatique des convocations personnalisées par e-mail avec rappel 24 h avant.',
-        'Prise en compte des préférences horaires des intervenants entreprises.',
+        'Capitalisation sur cette méthodologie de travail sous pression dans les projets universitaires et professionnels.',
+        'Réutilisation des réflexes d’architecture rapide et de priorisation lors des sprints en entreprise.',
       ],
-      stack: ['Java 21', 'Spring Boot', 'Angular', 'PostgreSQL', 'JUnit 5', 'OpenAPI'],
+      stack: ['Algorithmique', 'Développement Web', "Travail d'équipe", 'Gestion de projet'],
     },
-    abysswatch: {
-      title: 'AbyssWatch — Observatoire des données marines',
-      context: '2025 · Projet Personnel · Solo',
-      image: 'assets/projects/abysswatch-preview.svg',
-      imageAlt: 'Aperçu du tableau de bord océanographique AbyssWatch',
-      lead: 'Plateforme qui collecte des relevés publics de bouées maritimes (température, courants, salinité) pour visualiser la santé du littoral et repérer rapidement les anomalies thermiques.',
-      demoLabel: 'Explorer la démo & API',
-      demoUrl: 'https://abysswatch-demo.example.com',
-      demoExternal: true,
-      githubUrl: 'https://github.com/alex-moreau-dev/abysswatch',
+    aevum: {
+      title: 'Aevum — Hub Personnel de Productivité',
+      context: 'Projet Personnel • Full-Stack • 2026 · Solo',
+      image: 'assets/projects/aevum-preview.svg',
+      imageAlt: "Illustration d'Aevum, hub personnel de productivité web et mobile",
+      lead: "Application web et mobile centralisant la gestion des tâches, le suivi d'habitudes, l'organisation universitaire et le suivi budgétaire au sein d'une interface unifiée et inspirée de l'univers Ocearion.",
+      demoLabel: 'Me contacter pour une démo',
+      demoUrl: 'contact.html',
+      demoExternal: false,
+      githubLabel: 'Code privé (Démo sur demande)',
+      githubUrl: 'contact.html',
+      githubExternal: false,
       features: [
-        'Collecte automatisée des jeux de données ouverts de stations météo-marines.',
-        'API REST publique rapide et documentée avec filtres par zone côtière et période.',
-        'Détection automatique des écarts anormaux par rapport aux moyennes saisonnières.',
-        'Tableau de bord léger permettant de comparer les tendances sur 7, 30 et 365 jours.',
+        'Gestion centralisée des tâches quotidiennes, des objectifs et du suivi d’habitudes.',
+        'Espace dédié à l’organisation universitaire (cours, échéances, projets).',
+        'Module de suivi budgétaire personnel clair et visuel.',
+        'Expérience multiplateforme unifiée entre l’interface web et l’application Android native (Kotlin / Jetpack Compose).',
       ],
-      role: 'Conception et réalisation intégrale en solo : scripts d’ingestion Python, modélisation temporelle TimescaleDB, API FastAPI, cache Redis et déploiement conteneurisé Docker.',
+      role: "Conception et développement intégral en solo : architecture Back-End Node.js / Express avec Prisma et MongoDB, interface web modulaire inspirée d'Ocearion et application mobile Android native en Kotlin & Jetpack Compose.",
       challenges: [
         {
-          problem: 'Sources de données ouvertes aux formats et unités hétérogènes',
-          solution: 'Pipeline de normalisation strict avec schémas Pydantic et journalisation claire des relevés invalides.',
+          problem: "Synchronisation fluide des données entre l'interface web et l'application mobile Android",
+          solution: 'Mise en place d’une API REST structurée sous Node.js/Express adossée à Prisma et MongoDB, garantissant un modèle de données cohérent sur tous les supports.',
         },
         {
-          problem: 'Requêtes d’agrégation sur 12 mois trop lentes en direct',
-          solution: 'Vues matérialisées TimescaleDB couplées à un cache Redis (TTL 15 min), maintenant la latence médiane sous 45 ms.',
+          problem: "Conception d'une interface modulaire claire regroupant des usages variés",
+          solution: 'Système de composants unifiés inspirés de l’univers Ocearion permettant de passer d’un module à l’autre sans surcharge cognitive.',
         },
       ],
       evolutions: [
-        'Système d’alertes par flux RSS / webhook sur une bouée précise.',
-        'Export des séries nettoyées au format Parquet pour la recherche étudiante.',
+        'Ajout de nouveaux modules de suivi personnalisés.',
+        'Intégration d’automations intelligentes pour réduire les saisies répétitives au quotidien.',
       ],
-      stack: ['Python', 'FastAPI', 'Redis', 'TimescaleDB', 'Docker'],
+      stack: ['Node.js', 'Express', 'Prisma', 'MongoDB', 'Kotlin', 'Jetpack Compose'],
     },
-    kronolab: {
-      title: 'KronoLab — Révision collaborative hors ligne',
-      context: '2025 · IUT (SAE BUT2) · Binôme',
-      image: 'assets/projects/kronolab-preview.svg',
-      imageAlt: 'Aperçu de l’application KronoLab sur ordinateur et mobile',
-      lead: 'Application web et mobile aidant les étudiants à créer des fiches de cours, s’entraîner par quiz chronométrés et continuer à réviser dans les transports sans connexion internet.',
-      demoLabel: 'Tester la démo web',
-      demoUrl: 'https://kronolab-demo.example.com',
-      demoExternal: true,
-      githubUrl: 'https://github.com/alex-moreau-dev/kronolab',
+    zepbot: {
+      title: 'ZepBot — Bot Discord & Automatisation Cloud',
+      context: 'Projet Personnel • Cloud & Automatisation • 2026 · Hébergé en continu',
+      image: 'assets/projects/zepbot-preview.svg',
+      imageAlt: 'Illustration de ZepBot, bot Discord et automatisation Cloud',
+      lead: "Assistant automatisé pour serveur Discord capable de collecter des informations web ciblées et d'exécuter des tâches planifiées quotidiennement sans intervention manuelle.",
+      demoLabel: 'En savoir plus / Me contacter',
+      demoUrl: 'contact.html',
+      demoExternal: false,
+      githubLabel: 'Code GitHub',
+      githubUrl: 'https://github.com/aurelienp29',
+      githubExternal: true,
       features: [
-        'Création et partage de paquets de fiches de révision classés par UE et matière.',
-        'Mode quiz chronométré utilisant la répétition espacée pour renforcer la mémorisation.',
-        'Fonctionnement complet hors ligne avec synchronisation automatique au retour du réseau.',
-        'Accessibilité complète clavier & lecteurs d’écran (Lighthouse Accessibilité 100/100).',
+        'Collecte automatisée d’informations web ciblées via navigateur headless Puppeteer.',
+        'Exécution fiable de tâches planifiées quotidiennement sans intervention manuelle.',
+        'Publication structurée et lisible des notifications directement sur Discord.',
+        'Hébergement continu 24h/24 sur serveur Linux Ubuntu dans Oracle Cloud.',
       ],
-      role: 'Développeur Front-End & Mobile (en binôme). J’ai réalisé l’interface Vue 3, le compagnon Android en Kotlin avec stockage local Room et l’audit complet Performance / WCAG AA.',
+      role: 'Conception, développement Node.js/JavaScript et administration système complète : écriture des scripts Puppeteer, planification des tâches cron et déploiement sur machine virtuelle Linux Ubuntu (Oracle Cloud).',
       challenges: [
         {
-          problem: 'Perte de progression lors des coupures réseau dans le métro',
-          solution: 'Persistance locale (IndexedDB côté web, Room côté Kotlin) et file de synchronisation résolvant les conflits par horodatage.',
+          problem: 'Déploiement et administration d’une VM Linux sous ressources limitées (RAM/CPU)',
+          solution: 'Optimisation du cycle de vie des instances Puppeteer, fermeture stricte des processus et configuration légère d’Ubuntu pour préserver la mémoire.',
         },
         {
-          problem: 'Temps de chargement initial élevé sur réseau mobile faible',
-          solution: 'Découpage du bundle et mise en cache Service Worker, atteignant 99/100 en Performance sur Lighthouse.',
+          problem: 'Gestion des tâches cron et contournement des blocages de scraping',
+          solution: 'Planification robuste des exécutions avec journalisation des erreurs, temporisations réalistes et gestion propre des en-têtes navigateur.',
         },
       ],
       evolutions: [
-        'Salles de quiz multijoueurs en temps réel pour réviser entre camarades de promo.',
-        'Import direct de notes Markdown pour générer automatiquement des flashcards.',
+        'Ajout de commandes Discord interactives pour piloter les tâches planifiées à la demande.',
+        'Tableau de suivi des exécutions et alertes automatiques en cas d’échec réseau.',
       ],
-      stack: ['Kotlin', 'Vue 3', 'Node.js', 'MySQL', 'PWA'],
+      stack: ['Node.js', 'JavaScript', 'Puppeteer', 'Linux Ubuntu', 'Oracle Cloud'],
     },
   };
 
@@ -251,7 +257,31 @@
         }
       }
 
-      if (elGithub) elGithub.href = data.githubUrl;
+      if (elGithub) {
+        const ghSpan = elGithub.querySelector('span');
+        if (ghSpan) ghSpan.textContent = data.githubLabel || 'Code GitHub';
+
+        if (data.githubUrl) {
+          elGithub.href = data.githubUrl;
+          elGithub.removeAttribute('aria-disabled');
+          elGithub.style.pointerEvents = '';
+          elGithub.style.opacity = '';
+          if (data.githubExternal !== false) {
+            elGithub.setAttribute('target', '_blank');
+            elGithub.setAttribute('rel', 'noopener noreferrer');
+          } else {
+            elGithub.removeAttribute('target');
+            elGithub.removeAttribute('rel');
+          }
+        } else {
+          elGithub.removeAttribute('href');
+          elGithub.removeAttribute('target');
+          elGithub.removeAttribute('rel');
+          elGithub.setAttribute('aria-disabled', 'true');
+          elGithub.style.pointerEvents = 'none';
+          elGithub.style.opacity = '0.82';
+        }
+      }
 
       fillList(elFeatures, data.features);
       fillChallenges(elChallenges, data.challenges);

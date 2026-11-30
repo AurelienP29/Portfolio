@@ -232,7 +232,7 @@
         const href = trigger.getAttribute('href');
         if (!href || href === '#cv-placeholder') {
           event.preventDefault();
-          toast.textContent = 'CV PDF (placeholder) : ajoutez votre fichier dans assets/CV.pdf puis mettez à jour le lien.';
+          toast.textContent = 'CV PDF indisponible : ajoutez votre fichier dans assets/CV_Aurelien_Paillard.pdf.';
           toast.classList.add('is-visible');
           window.clearTimeout(timer);
           timer = window.setTimeout(() => toast.classList.remove('is-visible'), 4200);
