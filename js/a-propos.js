@@ -10,43 +10,43 @@
 
   const WATCH_ARTICLES = {
     ia: {
-      topic: 'Avancées IA · Sources : TechCrunch AI / TLDR AI',
-      title: 'Avancées IA & Agents de Code',
+      topic: 'Intelligence Artificielle · Sources : TechCrunch AI / TLDR AI',
+      title: 'Intelligence Artificielle',
       summary:
-        'Suivi quotidien via TechCrunch AI et TLDR AI des nouveaux modèles de langage, des avancées en IA générative et de leur intégration dans les IDE pour accélérer le développement tout en gardant un contrôle humain strict.',
+        "Suivi des nouveaux outils d'aide au développement et des évolutions des modèles de langage, principalement via TechCrunch AI et TLDR AI.",
       takeaways: [
-        'Évaluation régulière des nouveaux modèles et agents de code intégrés aux IDE modernes.',
-        'Utilisation raisonnée pour le prototypage, le diagnostic d’erreurs et la rédaction de tests, avec relecture systématique du code généré.',
-        'Veille sur les bonnes pratiques de prompting technique et de contextualisation de dépôt.',
+        "Test régulier des nouveaux outils d'assistance au code intégrés aux IDE.",
+        "Utilisation pour le prototypage, le débogage ou l'écriture de tests, en relisant toujours le code produit.",
+        "Suivi des évolutions des modèles de langage et de leurs limites concrètes.",
       ],
       sourceUrl: 'https://tldr.tech/ai',
       sourceLabel: 'Consulter la source (TechCrunch AI / TLDR AI)',
     },
     cyber: {
-      topic: 'Vulnérabilités & Cybersécurité · Source : CERT-FR / ANSSI',
-      title: 'Vulnérabilités & Cybersécurité',
+      topic: 'Cybersécurité & Vulnérabilités · Source : CERT-FR / ANSSI',
+      title: 'Cybersécurité & Vulnérabilités',
       summary:
-        'Veille hebdomadaire sur les failles critiques (CVE) publiées par le CERT-FR et les recommandations de l’ANSSI afin d’appliquer au quotidien les bonnes pratiques de sécurisation des architectures web et des bases de données.',
+        'Consultation régulière des alertes de sécurité (CVE) publiées par le CERT-FR et des bonnes pratiques de l’ANSSI pour sécuriser les applications web.',
       takeaways: [
-        'Suivi des bulletins d’alerte et avis de vulnérabilités (CVE) touchant Java, PHP, Node.js et les SGBD relationnels.',
-        'Protection systématique contre les injections SQL, failles XSS/CSRF et mauvaises configurations d’accès.',
-        'Maintien à jour des dépendances et principe du moindre privilège sur les comptes applicatifs et serveurs Linux.',
+        'Suivi des alertes de sécurité (CVE) concernant Java, PHP, Node.js et les bases de données.',
+        'Application des protections de base contre les injections SQL, failles XSS/CSRF et erreurs de droits.',
+        'Mise à jour régulière des dépendances et limitation des privilèges sur mes environnements Linux.',
       ],
       sourceUrl: 'https://www.cert.ssi.gouv.fr/',
       sourceLabel: 'Consulter la source (CERT-FR / ANSSI)',
     },
     gamedev: {
-      topic: 'Développement de jeux vidéo · Source : Game Developer / Gamasutra',
+      topic: 'Développement de Jeux Vidéo · Source : Game Developer',
       title: 'Développement de Jeux Vidéo',
       summary:
-        'Observation via Game Developer (ex-Gamasutra) des architectures moteurs (Unity/C#), de la physique temps réel et des techniques de rendu interactif pour nourrir à la fois ma culture d’architecture logicielle et la direction artistique de mes interfaces.',
+        "Lecture d'articles techniques sur l'architecture des moteurs de jeu (Unity/C#) et la physique temps réel sur Game Developer.",
       takeaways: [
-        'Étude des patrons d’architecture temps réel (boucle de jeu, composants, séparation logique/rendu) sous Unity et C#.',
-        'Exploration des shaders, des systèmes de particules et de la parallaxe 2.5D pour créer des expériences visuelles immersives.',
-        'Réutilisation des principes d’optimisation frame-rate et de fluidité dans mes projets web (dont l’univers Ocearion).',
+        "Étude de l'architecture des moteurs de jeu (boucle de jeu, composants, séparation logique et affichage) avec Unity et C#.",
+        "Compréhension des bases de la physique temps réel et de l'optimisation des performances.",
+        "Réutilisation de ces réflexes d'optimisation et de structuration dans mes projets web et logiciels.",
       ],
       sourceUrl: 'https://www.gamedeveloper.com/',
-      sourceLabel: 'Consulter la source (Game Developer / Gamasutra)',
+      sourceLabel: 'Consulter la source (Game Developer)',
     },
   };
 

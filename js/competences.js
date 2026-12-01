@@ -8,167 +8,149 @@
   'use strict';
 
   const SKILLS_DATA = {
-    // Pôle 01 : Développement Applicatif & Back-End
+    // Pôle 01 : Développement Back-End & Applicatif
     java: {
-      name: 'Java (Langage principal, POO, architecture)',
+      name: 'Java (langage principal)',
       badge: 'Stage, Alternance & BUT',
-      context: 'Langage principal utilisé au quotidien : programmation orientée objet, architecture applicative propre, maintenance et évolution de l’outil métier interne chez Arabelle Solutions (via Sogeti).',
-      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
-    },
-    csharp: {
-      name: 'C# (Applicatif & Unity)',
-      badge: 'Applicatif & Jeux vidéo',
-      context: 'Développement applicatif structuré et expérimentation autour des architectures moteurs Unity, de la physique temps réel et des mécaniques interactives.',
-      projects: [{ label: 'Veille Jeux Vidéo (Observatoire)', href: 'a-propos.html#observatoire' }],
-    },
-    python: {
-      name: 'Python (Scripting & traitement)',
-      badge: 'Scripting & Algorithmique',
-      context: 'Écriture de scripts d’automatisation, traitement de données et prototypage rapide d’algorithmes.',
-      projects: [{ label: '24h des IUT Informatique', href: 'projets.html?projet=iut24h' }],
-    },
-    nodejs: {
-      name: 'Node.js / Express',
-      badge: 'Full-Stack & Automatisation',
-      context: 'Conception d’API REST modulaires (avec Prisma & MongoDB) et développement de services automatisés hébergés en continu.',
-      projects: [
-        { label: 'Aevum (Hub Productivité)', href: 'projets.html?projet=aevum' },
-        { label: 'ZepBot (Bot Discord Cloud)', href: 'projets.html?projet=zepbot' },
-      ],
+      context: "Mon langage principal à l'IUT et en entreprise : programmation orientée objet, maintenance et ajout de fonctionnalités sur l'outil interne chez Arabelle Solutions.",
+      projects: [{ label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
     php: {
       name: 'PHP',
       badge: 'Stage & Alternance',
-      context: 'Maintenance évolutive, diagnostic d’anomalies et développement de nouvelles fonctionnalités back-end sur l’outil métier interne chez Arabelle Solutions (via Sogeti).',
-      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
+      context: "Utilisé en stage puis en alternance chez Arabelle Solutions pour corriger des bugs, maintenir l'existant et développer de nouvelles fonctionnalités.",
+      projects: [{ label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
+    },
+    python: {
+      name: 'Python',
+      badge: 'BUT & Scripts',
+      context: "Écriture de scripts d'automatisation, traitement de données et exercices d'algorithmique.",
+      projects: [{ label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' }],
+    },
+    csharp: {
+      name: 'C#',
+      badge: 'Applicatif & Jeux vidéo',
+      context: "Développement applicatif orienté objet et projets personnels autour de Unity.",
+      projects: [{ label: 'Veille Jeux Vidéo', href: 'a-propos.html#observatoire' }],
+    },
+    nodejs: {
+      name: 'Node.js / Express',
+      badge: 'Projets personnels',
+      context: "Création d'API REST (avec Prisma et MongoDB) et développement de scripts automatisés pour mes projets personnels.",
+      projects: [
+        { label: 'Aevum', href: 'projets.html?projet=aevum' },
+        { label: 'ZepBot', href: 'projets.html?projet=zepbot' },
+      ],
     },
 
-    // Pôle 02 : Web, Mobile & Interfaces
+    // Pôle 02 : Front-End & Mobile
     htmlcss: {
       name: 'HTML5 / CSS3',
-      badge: 'Interfaces & Ocearion',
-      context: 'Structuration sémantique, mises en page modernes Grid/Flexbox, animations fluides et direction artistique sur mesure (univers Ocearion).',
+      badge: 'Web',
+      context: "Intégration de pages web structurées, mises en page Flexbox et Grid, et interfaces adaptées aux différents écrans.",
       projects: [
-        { label: 'Portfolio Ocearion', href: 'index.html' },
-        { label: 'Aevum (Interface Web)', href: 'projets.html?projet=aevum' },
+        { label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' },
+        { label: 'Aevum', href: 'projets.html?projet=aevum' },
       ],
     },
     javascript: {
       name: 'JavaScript',
       badge: 'Web & Automatisation',
-      context: 'Interactions dynamiques côté client (Canvas, modales accessibles, parallaxe) et scripts d’automatisation avancée avec Puppeteer.',
+      context: "Développement d'interactions côté client, appels d'API et scripts d'automatisation avec Puppeteer.",
       projects: [
-        { label: 'ZepBot (Puppeteer & Cloud)', href: 'projets.html?projet=zepbot' },
-        { label: '24h des IUT Informatique', href: 'projets.html?projet=iut24h' },
+        { label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' },
+        { label: 'ZepBot', href: 'projets.html?projet=zepbot' },
       ],
     },
     kotlin: {
-      name: 'Kotlin & Jetpack Compose (Android natif)',
-      badge: 'Développement Mobile',
-      context: 'Conception d’applications Android natives modernes avec interfaces déclaratives Jetpack Compose et synchronisation fluide avec une API back-end.',
-      projects: [{ label: 'Aevum (Application Mobile)', href: 'projets.html?projet=aevum' }],
+      name: 'Kotlin / Jetpack Compose (Android)',
+      badge: 'Mobile',
+      context: "Création d'applications Android natives avec Jetpack Compose, connectées à une API back-end.",
+      projects: [{ label: 'Aevum', href: 'projets.html?projet=aevum' }],
     },
     uiux: {
-      name: 'Design UI/UX & Responsive',
-      badge: 'Expérience Utilisateur',
-      context: 'Conception d’interfaces modulaires claires, lisibles sur desktop comme sur mobile, alliant identité visuelle marquée et confort d’utilisation.',
+      name: 'Intégration responsive',
+      badge: 'Web & Mobile',
+      context: "Création d'interfaces claires et lisibles sur ordinateur comme sur smartphone.",
       projects: [
-        { label: 'Aevum (Design Ocearion)', href: 'projets.html?projet=aevum' },
-        { label: 'Portfolio Ocearion', href: 'index.html' },
+        { label: 'Aevum', href: 'projets.html?projet=aevum' },
+        { label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' },
       ],
     },
 
-    // Pôle 03 : Données, Systèmes & DevOps
+    // Pôle 03 : Bases de données & Environnement
     sql: {
       name: 'MySQL & PostgreSQL',
-      badge: 'Stage, Alternance & BUT',
-      context: 'Modélisation relationnelle, requêtes SQL complexes et maintenance directe de la base de données MySQL en environnement d’entreprise chez Arabelle Solutions (via Sogeti).',
-      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
+      badge: 'Alternance & BUT',
+      context: "Modélisation relationnelle, requêtes SQL et diagnostic de bugs directement en base de données MySQL chez Arabelle Solutions.",
+      projects: [{ label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
     mongodb: {
-      name: 'MongoDB & Prisma ORM',
-      badge: 'Full-Stack Perso',
-      context: 'Modélisation orientée documents et accès typé aux données via Prisma ORM pour synchroniser efficacement web et mobile.',
-      projects: [{ label: 'Aevum (Hub Productivité)', href: 'projets.html?projet=aevum' }],
-    },
-    linux: {
-      name: 'Linux (Ubuntu)',
-      badge: 'Administration & Hébergement',
-      context: 'Administration de machines virtuelles Ubuntu en ligne de commande, gestion des tâches cron, des services et des ressources limitées (RAM/CPU).',
-      projects: [{ label: 'ZepBot (VM Ubuntu)', href: 'projets.html?projet=zepbot' }],
+      name: 'MongoDB & Prisma',
+      badge: 'Projet personnel',
+      context: "Stockage NoSQL et accès typé aux données avec Prisma pour synchroniser le web et le mobile sur Aevum.",
+      projects: [{ label: 'Aevum', href: 'projets.html?projet=aevum' }],
     },
     git: {
       name: 'Git / GitHub',
       badge: 'Quotidien',
-      context: 'Gestion de versions rigoureuse au sein d’un service de plus de 80 développeurs, travail collaboratif en branches sans conflit et suivi propre des livraisons en entreprise comme en compétition.',
+      context: "Travail en branches et gestion de versions au quotidien dans un service de plus de 80 développeurs, ainsi qu'en équipe lors des 24h des IUT.",
       projects: [
-        { label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
-        { label: '24 Heures des IUT (Médaille d’Or Web)', href: 'projets.html?projet=iut24h' },
+        { label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
+        { label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' },
       ],
+    },
+    linux: {
+      name: 'Linux (Ubuntu)',
+      badge: 'Système & Hébergement',
+      context: "Utilisation en ligne de commande, gestion de services, planification de tâches et maintenance d'une machine virtuelle Ubuntu.",
+      projects: [{ label: 'ZepBot', href: 'projets.html?projet=zepbot' }],
     },
     cloud: {
-      name: 'Déploiement Cloud (Oracle Cloud, Vercel, Render)',
-      badge: 'Production & Hébergement',
-      context: 'Mise en ligne et maintien en condition opérationnelle d’applications web, d’API et de bots hébergés en continu sur le cloud.',
-      projects: [
-        { label: 'ZepBot (Oracle Cloud)', href: 'projets.html?projet=zepbot' },
-        { label: 'Aevum (Full-Stack)', href: 'projets.html?projet=aevum' },
-      ],
-    },
-    virtualisation: {
-      name: 'Virtualisation',
-      badge: 'Systèmes & Lab',
-      context: 'Création, configuration et isolation d’environnements Linux et de machines virtuelles pour le développement, les tests et le déploiement.',
-      projects: [{ label: 'ZepBot (VM Oracle Cloud)', href: 'projets.html?projet=zepbot' }],
+      name: 'Déploiement Cloud (Oracle Cloud)',
+      badge: 'Hébergement',
+      context: "Déploiement et maintien en ligne d'un bot Node.js et de ses tâches automatiques sur une machine virtuelle Oracle Cloud.",
+      projects: [{ label: 'ZepBot', href: 'projets.html?projet=zepbot' }],
     },
 
-    // Pôle 04 : Savoir-être, Langues & Méthodes
+    // Pôle 04 : Méthodes, Langues & Savoir-être
     equipe: {
-      name: 'Travail en équipe & Communication',
-      badge: 'Entreprise & Compétition',
-      context: 'Collaboration fluide au sein d’un service de plus de 80 développeurs chez Arabelle Solutions (via Sogeti), et coordination efficace en équipe de 4 lors des 24 Heures des IUT.',
+      name: 'Travail en équipe',
+      badge: 'Entreprise & 24h des IUT',
+      context: "Habitude du travail collaboratif au sein d'un service de plus de 80 développeurs chez Arabelle Solutions et en équipe de 4 lors des 24h des IUT.",
       projects: [
-        { label: '24 Heures des IUT (Or Web · 4e général)', href: 'projets.html?projet=iut24h' },
-        { label: 'Stage & Alternance — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
+        { label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
+        { label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' },
       ],
-    },
-    anglais: {
-      name: 'Anglais — Niveau C2 (Maîtrise bilingue)',
-      badge: 'Langue · Niveau C2',
-      context: 'Maîtrise bilingue à l’écrit comme à l’oral : lecture fluide de documentations techniques, veille quotidienne sur des sources anglophones (TechCrunch AI, TLDR AI, Game Developer) et communication en environnement international.',
-      projects: [
-        { label: 'Observatoire Technologique (Veille)', href: 'a-propos.html#observatoire' },
-        { label: 'Stage & Alternance — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
-      ],
-    },
-    stress: {
-      name: 'Gestion du stress (éprouvée aux 24 Heures des IUT)',
-      badge: 'Médaille d’Or Web · Mai 2025',
-      context: 'Capacité à garder les idées claires, prioriser l’essentiel et livrer sous forte contrainte de temps pendant 24 heures non-stop (1re place Web et 4e au général à l’IUT Lyon 1 Doua).',
-      projects: [{ label: '24 Heures des IUT — IUT Lyon 1 Doua', href: 'projets.html?projet=iut24h' }],
     },
     autonomie: {
-      name: 'Autonomie & Résolution de problèmes',
+      name: 'Autonomie',
       badge: 'Alternance & Solo',
-      context: 'Traitement autonome de tickets complexes, diagnostic méthodique des anomalies et conduite intégrale de projets personnels de la conception au déploiement.',
+      context: "Prise en charge de tickets en entreprise et réalisation complète de projets personnels, de la base de données jusqu'au déploiement.",
       projects: [
-        { label: 'Stage & Alternance — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
-        { label: 'Aevum (Solo)', href: 'projets.html?projet=aevum' },
+        { label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
+        { label: 'Aevum', href: 'projets.html?projet=aevum' },
       ],
     },
     rigueur: {
-      name: 'Rigueur & Qualité logicielle',
-      badge: 'Méthode',
-      context: 'Souci constant de la non-régression, de la clarté du code et de la fiabilité des fonctionnalités livrées au quotidien aux utilisateurs.',
-      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
+      name: 'Rigueur',
+      badge: 'Qualité logicielle',
+      context: "Attention portée à la lisibilité du code, à la vérification des données et aux tests de non-régression avant chaque livraison.",
+      projects: [{ label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
-    creativite: {
-      name: 'Curiosité créative',
-      badge: 'Univers Ocearion & Veille',
-      context: 'Envie d’allier ingénierie logicielle sérieuse et univers graphiques immersifs (comme Ocearion), nourrie par une veille active (TechCrunch AI / TLDR AI, CERT-FR / ANSSI, Game Developer / Gamasutra).',
+    stress: {
+      name: 'Gestion du stress',
+      badge: '24h des IUT · Mai 2025',
+      context: "Capacité à garder un rythme régulier et à livrer un projet complet sous contrainte de temps, notamment pendant les 24h des IUT à Lyon.",
+      projects: [{ label: 'Lion de Bartholdi — 24h des IUT', href: 'projets.html?projet=iut24h' }],
+    },
+    anglais: {
+      name: 'Anglais niveau C2 (bilingue)',
+      badge: 'Langue · C2',
+      context: "Lecture directe de documentations techniques, veille sur des sources anglophones et échanges à l'écrit comme à l'oral.",
       projects: [
-        { label: 'Observatoire Technologique', href: 'a-propos.html#observatoire' },
-        { label: 'Aevum (Design Ocearion)', href: 'projets.html?projet=aevum' },
+        { label: 'Veille Informatique', href: 'a-propos.html#observatoire' },
+        { label: 'Outil métier interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
       ],
     },
   };

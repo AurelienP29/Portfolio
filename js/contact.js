@@ -54,7 +54,11 @@
     const feedback = document.getElementById('terminal-feedback');
     if (!form || !feedback) return;
 
-    form.addEventListener('submit', (event) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.querySelector('span') : null;
+    const defaultSubmitText = submitLabel ? submitLabel.textContent : 'Envoyer le message';
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const lastName = form.elements.namedItem('lastName')?.value.trim();
@@ -63,6 +67,7 @@
       const subject = form.elements.namedItem('subject')?.value.trim();
       const message = form.elements.namedItem('message')?.value.trim();
       const rgpd = form.elements.namedItem('rgpd')?.checked;
+      const botcheck = form.elements.namedItem('botcheck')?.checked || false;
 
       if (!lastName || !firstName || !email || !subject || !message) {
         feedback.textContent = 'Veuillez remplir tous les champs obligatoires (Nom, Prénom, E-mail, Objet, Message).';
@@ -83,10 +88,48 @@
         return;
       }
 
-      feedback.textContent =
-        'Transmission enregistrée ! Merci pour votre message — je vous répondrai sous 48 h ouvrées. (Mode démo : connectez Formspree ou votre API pour l’envoi réel.)';
-      feedback.className = 'terminal-feedback terminal-feedback--success';
-      form.reset();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Envoi en cours...';
+      feedback.textContent = '';
+      feedback.className = 'terminal-feedback';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: '33c5891f-c1f3-457a-9075-0c505a315750',
+            from_name: 'Portfolio Aurélien Paillard',
+            subject: `[Portfolio] ${subject}`,
+            name: `${firstName} ${lastName}`,
+            email,
+            message,
+            botcheck,
+          }),
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          feedback.textContent = 'Message envoyé ! Merci pour votre message, je vous répondrai sous 48 h ouvrées.';
+          feedback.className = 'terminal-feedback terminal-feedback--success';
+          form.reset();
+        } else {
+          feedback.textContent =
+            'Une erreur est survenue lors de l’envoi. Vous pouvez réessayer ou m’écrire directement à aurelien.paillard29@gmail.com.';
+          feedback.className = 'terminal-feedback terminal-feedback--error';
+        }
+      } catch {
+        feedback.textContent =
+          'Impossible d’envoyer le message pour le moment. Vérifiez votre connexion ou écrivez-moi à aurelien.paillard29@gmail.com.';
+        feedback.className = 'terminal-feedback terminal-feedback--error';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = defaultSubmitText;
+      }
     });
   };
 

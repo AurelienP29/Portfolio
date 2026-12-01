@@ -507,6 +507,22 @@ a.link-inline:focus-visible {
   transform: translateY(-2px);
 }
 
+/* Badge informatif non cliquable (ex: Code interne confidentiel, Dépôt privé) */
+.btn--static,
+.btn[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.82;
+}
+
+.btn--static:hover,
+.btn[aria-disabled="true"]:hover {
+  background: rgba(248, 250, 252, 0.05);
+  border-color: var(--crystal-border);
+  color: var(--text-main);
+  transform: none;
+  box-shadow: none;
+}
+
 /* Carte cristalline globale */
 .crystal-card {
   position: relative;
