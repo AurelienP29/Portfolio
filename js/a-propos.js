@@ -10,21 +10,21 @@
 
   const WATCH_ARTICLES = {
     ia: {
-      topic: 'Intelligence Artificielle · Source : TLDR AI',
-      title: 'Intelligence Artificielle & Agents de Code',
+      topic: 'Avancées IA · Sources : TechCrunch AI / TLDR AI',
+      title: 'Avancées IA & Agents de Code',
       summary:
-        'Suivi des nouveaux modèles de langage et de leur intégration dans les IDE pour accélérer le développement, automatiser les tâches répétitives et renforcer la compréhension de bases de code complexes tout en gardant un contrôle humain strict.',
+        'Suivi quotidien via TechCrunch AI et TLDR AI des nouveaux modèles de langage, des avancées en IA générative et de leur intégration dans les IDE pour accélérer le développement tout en gardant un contrôle humain strict.',
       takeaways: [
         'Évaluation régulière des nouveaux modèles et agents de code intégrés aux IDE modernes.',
         'Utilisation raisonnée pour le prototypage, le diagnostic d’erreurs et la rédaction de tests, avec relecture systématique du code généré.',
         'Veille sur les bonnes pratiques de prompting technique et de contextualisation de dépôt.',
       ],
       sourceUrl: 'https://tldr.tech/ai',
-      sourceLabel: 'Consulter la source (TLDR AI)',
+      sourceLabel: 'Consulter la source (TechCrunch AI / TLDR AI)',
     },
     cyber: {
-      topic: 'Cybersécurité · Source : CERT-FR / ANSSI',
-      title: 'Vulnérabilités & Sécurité Applicative',
+      topic: 'Vulnérabilités & Cybersécurité · Source : CERT-FR / ANSSI',
+      title: 'Vulnérabilités & Cybersécurité',
       summary:
         'Veille hebdomadaire sur les failles critiques (CVE) publiées par le CERT-FR et les recommandations de l’ANSSI afin d’appliquer au quotidien les bonnes pratiques de sécurisation des architectures web et des bases de données.',
       takeaways: [
@@ -36,17 +36,17 @@
       sourceLabel: 'Consulter la source (CERT-FR / ANSSI)',
     },
     gamedev: {
-      topic: 'Jeux Vidéo & Moteurs · Source : Game Developer',
-      title: 'Ingénierie & Développement de Jeux Vidéo',
+      topic: 'Développement de jeux vidéo · Source : Game Developer / Gamasutra',
+      title: 'Développement de Jeux Vidéo',
       summary:
-        'Observation des architectures moteurs (Unity/C#), de la physique temps réel et des techniques de rendu interactif pour nourrir à la fois ma culture d’architecture logicielle et la direction artistique de mes interfaces.',
+        'Observation via Game Developer (ex-Gamasutra) des architectures moteurs (Unity/C#), de la physique temps réel et des techniques de rendu interactif pour nourrir à la fois ma culture d’architecture logicielle et la direction artistique de mes interfaces.',
       takeaways: [
         'Étude des patrons d’architecture temps réel (boucle de jeu, composants, séparation logique/rendu) sous Unity et C#.',
         'Exploration des shaders, des systèmes de particules et de la parallaxe 2.5D pour créer des expériences visuelles immersives.',
         'Réutilisation des principes d’optimisation frame-rate et de fluidité dans mes projets web (dont l’univers Ocearion).',
       ],
       sourceUrl: 'https://www.gamedeveloper.com/',
-      sourceLabel: 'Consulter la source (Game Developer)',
+      sourceLabel: 'Consulter la source (Game Developer / Gamasutra)',
     },
   };
 

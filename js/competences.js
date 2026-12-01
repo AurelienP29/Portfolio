@@ -11,9 +11,9 @@
     // Pôle 01 : Développement Applicatif & Back-End
     java: {
       name: 'Java (Langage principal, POO, architecture)',
-      badge: 'Alternance & BUT',
-      context: 'Langage principal utilisé au quotidien : programmation orientée objet, architecture applicative propre, maintenance et évolution de logiciels métiers chez Sogeti.',
-      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
+      badge: 'Stage, Alternance & BUT',
+      context: 'Langage principal utilisé au quotidien : programmation orientée objet, architecture applicative propre, maintenance et évolution de l’outil métier interne chez Arabelle Solutions (via Sogeti).',
+      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
     csharp: {
       name: 'C# (Applicatif & Unity)',
@@ -38,9 +38,9 @@
     },
     php: {
       name: 'PHP',
-      badge: 'Alternance (Sogeti)',
-      context: 'Maintenance évolutive, diagnostic d’anomalies et développement de correctifs back-end sur une application métier interne.',
-      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
+      badge: 'Stage & Alternance',
+      context: 'Maintenance évolutive, diagnostic d’anomalies et développement de nouvelles fonctionnalités back-end sur l’outil métier interne chez Arabelle Solutions (via Sogeti).',
+      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
 
     // Pôle 02 : Web, Mobile & Interfaces
@@ -81,9 +81,9 @@
     // Pôle 03 : Données, Systèmes & DevOps
     sql: {
       name: 'MySQL & PostgreSQL',
-      badge: 'Alternance & BUT',
-      context: 'Modélisation relationnelle, requêtes SQL complexes et diagnostic direct d’anomalies en base de données en environnement d’entreprise.',
-      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
+      badge: 'Stage, Alternance & BUT',
+      context: 'Modélisation relationnelle, requêtes SQL complexes et maintenance directe de la base de données MySQL en environnement d’entreprise chez Arabelle Solutions (via Sogeti).',
+      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
     mongodb: {
       name: 'MongoDB & Prisma ORM',
@@ -100,10 +100,10 @@
     git: {
       name: 'Git / GitHub',
       badge: 'Quotidien',
-      context: 'Gestion de versions rigoureuse, travail collaboratif en branches sans conflit et suivi propre des livraisons en entreprise comme en compétition.',
+      context: 'Gestion de versions rigoureuse au sein d’un service de plus de 80 développeurs, travail collaboratif en branches sans conflit et suivi propre des livraisons en entreprise comme en compétition.',
       projects: [
-        { label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' },
-        { label: '24h des IUT Informatique', href: 'projets.html?projet=iut24h' },
+        { label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
+        { label: '24 Heures des IUT (Médaille d’Or Web)', href: 'projets.html?projet=iut24h' },
       ],
     },
     cloud: {
@@ -122,41 +122,50 @@
       projects: [{ label: 'ZepBot (VM Oracle Cloud)', href: 'projets.html?projet=zepbot' }],
     },
 
-    // Pôle 04 : Savoir-être & Méthodes (Soft Skills)
+    // Pôle 04 : Savoir-être, Langues & Méthodes
     equipe: {
       name: 'Travail en équipe & Communication',
       badge: 'Entreprise & Compétition',
-      context: 'Collaboration fluide avec les équipes métiers et techniques chez Sogeti, et coordination efficace en équipe lors des défis de programmation.',
+      context: 'Collaboration fluide au sein d’un service de plus de 80 développeurs chez Arabelle Solutions (via Sogeti), et coordination efficace en équipe de 4 lors des 24 Heures des IUT.',
       projects: [
-        { label: '24h des IUT (Médaille d’Or)', href: 'projets.html?projet=iut24h' },
-        { label: 'Alternance Sogeti', href: 'projets.html?projet=sogeti' },
+        { label: '24 Heures des IUT (Or Web · 4e général)', href: 'projets.html?projet=iut24h' },
+        { label: 'Stage & Alternance — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
+      ],
+    },
+    anglais: {
+      name: 'Anglais — Niveau C2 (Maîtrise bilingue)',
+      badge: 'Langue · Niveau C2',
+      context: 'Maîtrise bilingue à l’écrit comme à l’oral : lecture fluide de documentations techniques, veille quotidienne sur des sources anglophones (TechCrunch AI, TLDR AI, Game Developer) et communication en environnement international.',
+      projects: [
+        { label: 'Observatoire Technologique (Veille)', href: 'a-propos.html#observatoire' },
+        { label: 'Stage & Alternance — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
       ],
     },
     stress: {
-      name: 'Gestion du stress (éprouvée aux 24h des IUT)',
-      badge: 'Médaille d’Or 2024',
-      context: 'Capacité à garder les idées claires, prioriser l’essentiel et livrer un logiciel complet sous forte contrainte de temps pendant 24 heures non-stop.',
-      projects: [{ label: '1ère Place — 24h des IUT', href: 'projets.html?projet=iut24h' }],
+      name: 'Gestion du stress (éprouvée aux 24 Heures des IUT)',
+      badge: 'Médaille d’Or Web · Mai 2025',
+      context: 'Capacité à garder les idées claires, prioriser l’essentiel et livrer sous forte contrainte de temps pendant 24 heures non-stop (1re place Web et 4e au général à l’IUT Lyon 1 Doua).',
+      projects: [{ label: '24 Heures des IUT — IUT Lyon 1 Doua', href: 'projets.html?projet=iut24h' }],
     },
     autonomie: {
       name: 'Autonomie & Résolution de problèmes',
       badge: 'Alternance & Solo',
-      context: 'Traitement autonome de tickets complexes, diagnostic méthodique des bugs et conduite intégrale de projets personnels de la conception au déploiement.',
+      context: 'Traitement autonome de tickets complexes, diagnostic méthodique des anomalies et conduite intégrale de projets personnels de la conception au déploiement.',
       projects: [
-        { label: 'Alternance Sogeti', href: 'projets.html?projet=sogeti' },
+        { label: 'Stage & Alternance — Arabelle Solutions', href: 'projets.html?projet=sogeti' },
         { label: 'Aevum (Solo)', href: 'projets.html?projet=aevum' },
       ],
     },
     rigueur: {
       name: 'Rigueur & Qualité logicielle',
       badge: 'Méthode',
-      context: 'Souci constant de la non-régression, de la clarté du code et de la fiabilité des applications mises entre les mains des utilisateurs.',
-      projects: [{ label: 'Logiciel Métier Interne (Sogeti)', href: 'projets.html?projet=sogeti' }],
+      context: 'Souci constant de la non-régression, de la clarté du code et de la fiabilité des fonctionnalités livrées au quotidien aux utilisateurs.',
+      projects: [{ label: 'Outil Métier Interne — Arabelle Solutions', href: 'projets.html?projet=sogeti' }],
     },
     creativite: {
       name: 'Curiosité créative',
       badge: 'Univers Ocearion & Veille',
-      context: 'Envie d’allier ingénierie logicielle sérieuse et univers graphiques immersifs (comme Ocearion), nourrie par une veille active en IA, sécurité et jeu vidéo.',
+      context: 'Envie d’allier ingénierie logicielle sérieuse et univers graphiques immersifs (comme Ocearion), nourrie par une veille active (TechCrunch AI / TLDR AI, CERT-FR / ANSSI, Game Developer / Gamasutra).',
       projects: [
         { label: 'Observatoire Technologique', href: 'a-propos.html#observatoire' },
         { label: 'Aevum (Design Ocearion)', href: 'projets.html?projet=aevum' },

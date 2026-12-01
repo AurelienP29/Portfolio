@@ -294,7 +294,7 @@
         const href = btn.getAttribute('href');
         if (!href || href === '#cv-placeholder') {
           event.preventDefault();
-          showToast('CV PDF indisponible : ajoutez votre fichier dans assets/CV_Aurelien_Paillard.pdf.');
+          showToast('CV PDF indisponible : ajoutez votre fichier dans assets/CV_PAILLARD_Aurelien.pdf.');
         }
       });
     });
